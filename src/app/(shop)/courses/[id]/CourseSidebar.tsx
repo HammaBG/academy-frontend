@@ -1,6 +1,6 @@
 "use client";
 
-import { Course } from "@/store/course";
+import { Course, useCourseStore } from "@/store/course";
 import {
   ShoppingBag,
   Zap,
@@ -13,6 +13,7 @@ import {
   Loader2,
   Sparkles,
   CheckCircle2,
+  PlayCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useWishlistStore } from "@/store/wishlist";
@@ -34,11 +35,14 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
   const { addToCart, removeFromCart, isInCart } = useCartStore();
   const { user, token, isAuthenticated } = useAuthStore();
   const { checkStatus } = usePreRegistrationStore();
+  const { enrolledCourses, getEnrolledCourses, enrollFreeCourse } = useCourseStore();
   const router = useRouter();
 
   const [modalOpen, setModalOpen] = useState(false);
   const [isPreRegistered, setIsPreRegistered] = useState(false);
   const [isCheckingStatus, setIsCheckingStatus] = useState(false);
+  const [isEnrolling, setIsEnrolling] = useState(false);
+  const [justEnrolled, setJustEnrolled] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
@@ -54,13 +58,22 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
           setIsCheckingStatus(false);
         }
       });
+
     return () => {
       isMounted = false;
     };
   }, [course.id, user?.email, token, checkStatus]);
 
+  useEffect(() => {
+    if (token) {
+      getEnrolledCourses(token);
+    }
+  }, [token, getEnrolledCourses]);
+
   const courseInCart = isInCart(course.id);
   const isFavorited = isInWishlist(course.id);
+  const isFree = Number(course.price) === 0;
+  const isEnrolled = justEnrolled || (enrolledCourses ?? []).some((c) => c.id === course.id);
 
   // Pre-registration discount calculation
   const hasPreRegDiscount = isPreRegistered && course.ready && (course.preregistration_discount || 0) > 0;
@@ -90,6 +103,30 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
     }
   };
 
+  const handleEnrollFree = async (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    if (!isAuthenticated || !token) {
+      toast.error("يرجى تسجيل الدخول أولاً");
+      router.push("/login");
+      return;
+    }
+
+    setIsEnrolling(true);
+    try {
+      await enrollFreeCourse(course.id, token);
+      setJustEnrolled(true);
+      getEnrolledCourses(token);
+      toast.success("تم تسجيلك في الدورة بنجاح!", { description: "يمكنك البدء بالتعلم الآن." });
+    } catch (err) {
+      toast.error("تعذر التسجيل في الدورة", {
+        description: err instanceof Error ? err.message : undefined,
+      });
+    } finally {
+      setIsEnrolling(false);
+    }
+  };
+
   const handleToggleFavorite = async (e: React.MouseEvent) => {
     e.preventDefault();
 
@@ -103,6 +140,7 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
       toast.error("حدث خطأ في المصادقة");
       return;
     }
+
     const result = await toggleFavorite(course.id, token);
     if (result) {
       toast.success("تمت الإضافة إلى المفضلة");
@@ -113,7 +151,6 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
 
   const handleShare = () => {
     if (typeof window !== "undefined") {
-      const url = encodeURIComponent(window.location.href);
       navigator.clipboard?.writeText(window.location.href);
       toast.success("تم نسخ رابط الدورة!");
     }
@@ -128,7 +165,9 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
       {/* Price Section */}
       <div className="space-y-2">
         <div className="flex items-center gap-3">
-          {hasPreRegDiscount ? (
+          {isFree && course.ready ? (
+            <span className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">مجاني</span>
+          ) : hasPreRegDiscount ? (
             <>
               <span className="text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400">
                 {effectivePrice} د.ت
@@ -155,7 +194,12 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
           )}
         </div>
 
-        {hasPreRegDiscount ? (
+        {isFree && course.ready ? (
+          <p className="text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-widest flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5 fill-current" />
+            دورة مجانية بالكامل
+          </p>
+        ) : hasPreRegDiscount ? (
           <p className="text-emerald-600 dark:text-emerald-400 text-xs font-black uppercase tracking-widest flex items-center gap-1.5">
             <CheckCircle2 className="w-3.5 h-3.5 fill-current" />
             أنت مؤهل لخصم الحجز المسبق الخاص بك!
@@ -206,6 +250,25 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
               </Button>
             )}
           </>
+        ) : isFree ? (
+          isEnrolled ? (
+            <Button
+              onClick={() => router.push("/my-courses")}
+              className="w-full h-14 font-black text-base rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] transition-all"
+            >
+              <PlayCircle className="w-5 h-5" />
+              <span>تابع الكورس</span>
+            </Button>
+          ) : (
+            <Button
+              onClick={handleEnrollFree}
+              disabled={isEnrolling}
+              className="w-full h-14 font-black text-base rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2.5 hover:scale-[1.01] active:scale-[0.99] transition-all disabled:opacity-70"
+            >
+              {isEnrolling ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
+              <span>{isEnrolling ? "جاري التسجيل..." : "ابدأ مجاناً"}</span>
+            </Button>
+          )
         ) : (
           <Button
             onClick={handleToggleCart}
@@ -231,7 +294,9 @@ export function CourseSidebar({ course }: CourseSidebarProps) {
       </div>
 
       <p className="text-center text-text-secondary text-xs font-bold">
-        {!course.ready
+        {isFree && course.ready
+          ? "🎁 سجّل في هذه الدورة بنقرة واحدة دون أي دفع"
+          : !course.ready
           ? "🎁 سجّل مجاناً بدون دفع الآن واضمن تخفيض الإطلاق المبكر"
           : "⚡ وصول فوري ومباشر لكافة الدروس بعد الاشتراك"}
       </p>

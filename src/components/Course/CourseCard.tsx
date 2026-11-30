@@ -179,12 +179,18 @@ export function CourseCard({ course }: CourseCardProps) {
         {/* Footer: Price & Add to Cart Action */}
         <div className="border-t border-border/40 pt-4 flex items-center justify-between gap-3 mt-auto">
           {/* Price */}
-          <div className="flex items-baseline gap-1 text-right">
-            <span className="text-xs font-extrabold text-text-secondary">DT</span>
-            <span className="text-xl sm:text-2xl font-black text-brand-primary tracking-tight">
-              {course.price}
+          {Number(course.price) === 0 ? (
+            <span className="text-xl sm:text-2xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+              مجاني
             </span>
-          </div>
+          ) : (
+            <div className="flex items-baseline gap-1 text-right">
+              <span className="text-xs font-extrabold text-text-secondary">DT</span>
+              <span className="text-xl sm:text-2xl font-black text-brand-primary tracking-tight">
+                {course.price}
+              </span>
+            </div>
+          )}
 
           {/* CTA Button */}
           {!course.ready ? (
@@ -193,6 +199,11 @@ export function CourseCard({ course }: CourseCardProps) {
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>حجز مسبق</span>
+            </span>
+          ) : Number(course.price) === 0 ? (
+            <span className="px-4 py-2.5 rounded-xl font-extrabold text-xs shadow-md flex items-center gap-1.5 bg-emerald-600 text-white shadow-emerald-600/20">
+              <Sparkles className="w-4 h-4" />
+              <span>ابدأ مجاناً</span>
             </span>
           ) : (
             <button

@@ -144,6 +144,7 @@ interface CourseActions {
     clearCurrentCourse: () => void;
     assignCourseToUser: (courseId: string, userId: string, token: string) => Promise<void>;
     getEnrolledCourses: (token: string) => Promise<void>;
+    enrollFreeCourse: (courseId: string, token: string) => Promise<void>;
     getCourseContent: (id: string, token: string) => Promise<void>;
     addQuestion: (question: string, courseId: string, contentId: string, token: string) => Promise<void>;
     addAnswer: (answer: string, courseId: string, contentId: string, questionId: string, token: string) => Promise<void>;
@@ -266,6 +267,20 @@ export const useCourseStore = create<CourseStore>((set, get) => ({
                     set({ courses: normalizeCourses(data.courses), isLoading: false });
                 } catch (err: any) {
                     set({ error: err.message, isLoading: false });
+                }
+            },
+
+            enrollFreeCourse: async (courseId, token) => {
+                const res = await authenticatedFetch(`${API_URL}/${courseId}/enroll-free`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json',
+                    },
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    throw new Error(data.message || data.error || 'Failed to enroll in course');
                 }
             },
 
