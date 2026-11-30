@@ -23,10 +23,10 @@ import {
 type FieldErrors = Partial<Record<"fullName" | "phone" | "email" | "password", string>>;
 
 const fieldBase =
-  "peer w-full rounded-2xl border-2 bg-white/80 px-12 py-3.5 text-[15px] font-semibold text-[#2c1a22] placeholder:text-[#2c1a22]/35 outline-none transition-all duration-300 focus:bg-white focus:border-[#F95353] focus:shadow-[0_0_0_5px_rgba(249,83,83,0.12)] disabled:opacity-60";
+  "peer w-full rounded-2xl border-2 bg-surface px-12 py-3.5 text-[15px] font-semibold text-text-primary placeholder:text-text-secondary/60 outline-none transition-all duration-300 focus:bg-background focus:border-[#F95353] focus:shadow-[0_0_0_5px_rgba(249,83,83,0.12)] disabled:opacity-60";
 
-const fieldOk = "border-[#eadcd9]";
-const fieldBad = "border-red-400 bg-red-50/60 focus:border-red-500 focus:shadow-[0_0_0_5px_rgba(239,68,68,0.12)]";
+const fieldOk = "border-border";
+const fieldBad = "border-red-400 bg-red-50/60 dark:bg-red-950/30 focus:border-red-500 focus:shadow-[0_0_0_5px_rgba(239,68,68,0.12)]";
 
 // Score 0-3 from password length and character variety.
 const passwordScore = (password: string): number => {
@@ -128,7 +128,7 @@ export default function SignupPage() {
   const inputClass = (key: keyof FieldErrors) => `${fieldBase} ${errors[key] ? fieldBad : fieldOk}`;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#fff4ef] text-[#2c1a22]" dir="rtl">
+    <div className="relative min-h-screen overflow-hidden bg-background text-text-primary" dir="rtl">
       <style>{`
         @keyframes signup-float {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -158,15 +158,15 @@ export default function SignupPage() {
         {BLOBS.map((b, i) => (
           <span key={i} className={`signup-blob absolute rounded-full ${b.cls}`} style={{ ...b.style, position: "absolute" }} />
         ))}
-        <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(#2c1a22_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(var(--text-primary)_1px,transparent_1px)] [background-size:22px_22px]" />
       </div>
 
       <div className="relative z-10 mx-auto grid min-h-screen max-w-6xl items-center gap-10 px-5 py-10 lg:grid-cols-[1.05fr_1fr] lg:px-10">
         {/* Story panel */}
         <section className="signup-rise order-2 lg:order-1">
-          <Link href="/" className="inline-flex items-center gap-3 rounded-full bg-white/70 px-3 py-2 pe-5 shadow-sm backdrop-blur">
+          <Link href="/" className="inline-flex items-center gap-3 rounded-full bg-surface/80 px-3 py-2 pe-5 shadow-sm backdrop-blur">
             <img src="/Ossos/OSSOS-ACADEMY-profile.png" alt="" className="h-9 w-9 rounded-full object-cover" />
-            <span className="text-sm font-black text-[#2c1a22]">أكاديمية أسس</span>
+            <span className="text-sm font-black text-text-primary">أكاديمية أسس</span>
           </Link>
 
           <h1 className="mt-10 text-4xl font-black leading-[1.25] lg:text-6xl">
@@ -175,7 +175,7 @@ export default function SignupPage() {
               علاقة صحية
             </span>
           </h1>
-          <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-[#2c1a22]/70">
+          <p className="mt-5 max-w-md text-base font-semibold leading-relaxed text-text-secondary">
             منصة تعليمية توعوية تساعدك على الإعداد للحياة الزوجية وما بعدها، بكورسات مبنية على علم النفس والتجارب الواقعية.
           </p>
 
@@ -187,7 +187,7 @@ export default function SignupPage() {
             ].map((item, i) => (
               <li
                 key={item.title}
-                className="signup-rise flex items-center gap-4 rounded-2xl bg-white/60 p-4 backdrop-blur"
+                className="signup-rise flex items-center gap-4 rounded-2xl bg-surface/70 p-4 backdrop-blur"
                 style={{ animationDelay: `${0.15 + i * 0.1}s` }}
               >
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F95353] to-[#FF8A5C] text-white shadow-md shadow-[#F95353]/30">
@@ -195,7 +195,7 @@ export default function SignupPage() {
                 </span>
                 <span>
                   <span className="block text-sm font-black">{item.title}</span>
-                  <span className="block text-xs font-semibold text-[#2c1a22]/60">{item.text}</span>
+                  <span className="block text-xs font-semibold text-text-secondary">{item.text}</span>
                 </span>
               </li>
             ))}
@@ -204,13 +204,13 @@ export default function SignupPage() {
 
         {/* Form card */}
         <section className="signup-rise order-1 lg:order-2" style={{ animationDelay: ".1s" }}>
-          <div className="relative rounded-[32px] border border-white/70 bg-white/75 p-7 shadow-[0_30px_80px_-20px_rgba(249,83,83,0.35)] backdrop-blur-xl md:p-10">
+          <div className="relative rounded-[32px] border border-border/60 bg-surface/80 p-7 shadow-[0_30px_80px_-20px_rgba(249,83,83,0.35)] backdrop-blur-xl md:p-10">
             <h2 className="text-2xl font-black">إنشاء حساب جديد</h2>
-            <p className="mb-7 mt-1 text-sm font-semibold text-[#2c1a22]/60">لن يستغرق الأمر أكثر من دقيقة.</p>
+            <p className="mb-7 mt-1 text-sm font-semibold text-text-secondary">لن يستغرق الأمر أكثر من دقيقة.</p>
 
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               {serverError && (
-                <div role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                <div role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                   <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                   <span>{serverError}</span>
                 </div>
@@ -283,17 +283,17 @@ export default function SignupPage() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? "إخفاء كلمة المرور" : "إظهار كلمة المرور"}
-                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-[#2c1a22]/50 transition-colors hover:bg-[#F95353]/10 hover:text-[#F95353]"
+                  className="absolute end-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-text-secondary transition-colors hover:bg-[#F95353]/10 hover:text-[#F95353]"
                 >
                   {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
                 </button>
                 <div id="password-hint" className="mt-2 flex items-center gap-2">
                   <div className="flex flex-1 gap-1.5" aria-hidden="true">
                     {[1, 2, 3].map((i) => (
-                      <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= score ? strengthColor : "bg-[#2c1a22]/10"}`} />
+                      <span key={i} className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${i <= score ? strengthColor : "bg-border"}`} />
                     ))}
                   </div>
-                  {password && <span className="text-[11px] font-bold text-[#2c1a22]/60">{strengthLabel}</span>}
+                  {password && <span className="text-[11px] font-bold text-text-secondary">{strengthLabel}</span>}
                 </div>
               </Field>
 
@@ -317,16 +317,16 @@ export default function SignupPage() {
             </form>
 
             <div className="my-6 flex items-center gap-3">
-              <div className="h-px flex-1 bg-[#2c1a22]/10" />
-              <span className="text-[11px] font-bold text-[#2c1a22]/50">أو سجل بسرعة</span>
-              <div className="h-px flex-1 bg-[#2c1a22]/10" />
+              <div className="h-px flex-1 bg-border" />
+              <span className="text-[11px] font-bold text-text-secondary">أو سجل بسرعة</span>
+              <div className="h-px flex-1 bg-border" />
             </div>
 
             <div className="flex items-center justify-center">
               <GoogleSignInButton />
             </div>
 
-            <p className="mt-8 text-center text-sm font-semibold text-[#2c1a22]/60">
+            <p className="mt-8 text-center text-sm font-semibold text-text-secondary">
               لديك حساب بالفعل؟{" "}
               <Link href="/login" className="font-black text-[#F95353] hover:underline underline-offset-4">
                 سجل دخولك
@@ -354,9 +354,9 @@ function Field({
 }) {
   return (
     <div className="space-y-1.5">
-      <label className="text-xs font-black text-[#2c1a22]/70">{label}</label>
+      <label className="text-xs font-black text-text-secondary">{label}</label>
       <div className="relative">
-        <Icon className="pointer-events-none absolute start-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#2c1a22]/40" />
+        <Icon className="pointer-events-none absolute start-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-text-secondary/70" />
         {children}
       </div>
       {error && (

@@ -45,12 +45,12 @@ export default function ForgotPasswordPage() {
     }
   };
 
-  const fieldClass = `peer w-full rounded-2xl border-2 bg-white/80 px-12 py-3.5 text-[15px] font-semibold text-[#2c1a22] placeholder:text-[#2c1a22]/35 outline-none transition-all duration-300 focus:bg-white focus:border-[#F95353] focus:shadow-[0_0_0_5px_rgba(249,83,83,0.12)] disabled:opacity-60 ${
-    fieldError ? "border-red-400 bg-red-50/60" : "border-[#eadcd9]"
+  const fieldClass = `peer w-full rounded-2xl border-2 bg-surface px-12 py-3.5 text-[15px] font-semibold text-text-primary placeholder:text-text-secondary/60 outline-none transition-all duration-300 focus:bg-background focus:border-[#F95353] focus:shadow-[0_0_0_5px_rgba(249,83,83,0.12)] disabled:opacity-60 ${
+    fieldError ? "border-red-400 bg-red-50/60 dark:bg-red-950/30" : "border-border"
   }`;
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#fff4ef] text-[#2c1a22] flex items-center justify-center p-5" dir="rtl">
+    <div className="relative min-h-screen overflow-hidden bg-background text-text-primary flex items-center justify-center p-5" dir="rtl">
       <style>{`
         @keyframes forgot-float {
           0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
@@ -71,20 +71,20 @@ export default function ForgotPasswordPage() {
         {BLOBS.map((b, i) => (
           <span key={i} className={`forgot-blob absolute rounded-full ${b.cls}`} style={{ ...b.style, position: "absolute" }} />
         ))}
-        <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(#2c1a22_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="absolute inset-0 opacity-[0.035] [background-image:radial-gradient(var(--text-primary)_1px,transparent_1px)] [background-size:22px_22px]" />
       </div>
 
       <main className="forgot-rise relative z-10 w-full max-w-md">
-        <div className="rounded-[32px] border border-white/70 bg-white/75 p-8 shadow-[0_30px_80px_-20px_rgba(249,83,83,0.35)] backdrop-blur-xl md:p-10">
+        <div className="rounded-[32px] border border-border/60 bg-surface/80 p-8 shadow-[0_30px_80px_-20px_rgba(249,83,83,0.35)] backdrop-blur-xl md:p-10">
           {sentTo ? (
             <div className="text-center">
               <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-[#F95353] to-[#FF8A5C] text-white shadow-lg shadow-[#F95353]/30">
                 <Inbox className="h-8 w-8" />
               </div>
               <h1 className="text-2xl font-black">تفقد بريدك الإلكتروني</h1>
-              <p className="mt-3 text-sm font-semibold leading-relaxed text-[#2c1a22]/70">
+              <p className="mt-3 text-sm font-semibold leading-relaxed text-text-secondary">
                 أرسلنا رابط استعادة كلمة المرور إلى
-                <span className="mx-1 block font-black text-[#2c1a22]" dir="ltr">{sentTo}</span>
+                <span className="mx-1 block font-black text-text-primary" dir="ltr">{sentTo}</span>
                 الرابط صالح لساعة واحدة. إذا لم تجده، تحقق من مجلد الرسائل غير المرغوب فيها.
               </p>
 
@@ -92,7 +92,7 @@ export default function ForgotPasswordPage() {
                 <button
                   type="button"
                   onClick={() => setSentTo(null)}
-                  className="rounded-2xl border-2 border-[#eadcd9] bg-white/80 px-4 py-3 text-sm font-black text-[#2c1a22] transition-colors hover:border-[#F95353] hover:text-[#F95353]"
+                  className="rounded-2xl border-2 border-border bg-surface px-4 py-3 text-sm font-black text-text-primary transition-colors hover:border-[#F95353] hover:text-[#F95353]"
                 >
                   استخدام بريد آخر
                 </button>
@@ -111,22 +111,22 @@ export default function ForgotPasswordPage() {
                 <KeyRound className="h-6 w-6" />
               </div>
               <h1 className="text-3xl font-black leading-tight">نسيت كلمة المرور؟</h1>
-              <p className="mb-7 mt-2 text-sm font-semibold leading-relaxed text-[#2c1a22]/60">
+              <p className="mb-7 mt-2 text-sm font-semibold leading-relaxed text-text-secondary">
                 لا تقلق. أدخل بريدك الإلكتروني وسنرسل لك رابطاً لإنشاء كلمة مرور جديدة.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {serverError && (
-                  <div role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                  <div role="alert" className="flex items-start gap-2 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
                     <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
                     <span>{serverError}</span>
                   </div>
                 )}
 
                 <div className="space-y-1.5">
-                  <label htmlFor="email" className="text-xs font-black text-[#2c1a22]/70">البريد الإلكتروني</label>
+                  <label htmlFor="email" className="text-xs font-black text-text-secondary">البريد الإلكتروني</label>
                   <div className="relative">
-                    <Mail className="pointer-events-none absolute start-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-[#2c1a22]/40" />
+                    <Mail className="pointer-events-none absolute start-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-text-secondary/70" />
                     <input
                       id="email"
                       type="email"
@@ -165,7 +165,7 @@ export default function ForgotPasswordPage() {
                 </button>
               </form>
 
-              <p className="mt-8 text-center text-sm font-semibold text-[#2c1a22]/60">
+              <p className="mt-8 text-center text-sm font-semibold text-text-secondary">
                 تذكرت كلمة المرور؟{" "}
                 <Link href="/login" className="inline-flex items-center gap-1 font-black text-[#F95353] hover:underline underline-offset-4">
                   <ArrowRight className="h-3.5 w-3.5 rotate-180" />
