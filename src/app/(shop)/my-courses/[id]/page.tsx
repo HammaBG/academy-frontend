@@ -975,7 +975,7 @@ export default function MyCourseDetailsPage() {
                 </span>
               </div>
 
-              <div className="space-y-4 max-h-[550px] overflow-y-auto pr-1">
+              <div className="space-y-4">
                 {(() => {
                   // Group indexed lessons by section title
                   interface SectionWithLessons {

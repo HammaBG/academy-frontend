@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useEffect, useState, useRef, useCallback, CSSProperties } from "react";
 import MuxPlayer from "@mux/mux-player-react";
 import { API_ENDPOINTS } from "@/config/api";
 
@@ -243,6 +243,7 @@ export function CoursePlayer({ videoUrl, seekTime, onTick }: CoursePlayerProps) 
           autoPlay
           accentColor="#8b3d6f"
           className="w-full h-full object-contain"
+          defaultHiddenCaptions
         />
       </div>
     );
