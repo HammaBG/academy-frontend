@@ -85,13 +85,13 @@ export default function InstructorDashboardPage() {
                مدرب معتمد (Instructor Account)
              </span>
              {user?.title && (
-               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 border border-gray-200">
+               <span className="px-3 py-1 rounded-full text-xs font-semibold bg-background text-text-primary border border-border">
                  {user.title}
                </span>
              )}
            </div>
-           <h1 className="text-3xl font-extrabold text-[#0a3d3f]">Welcome back, {user?.first_name ? `${user.first_name} ${user.last_name || ''}` : 'Instructor'}! 👋</h1>
-           <p className="text-gray-500 font-medium mt-1">Here&apos;s an overview of your courses, student engagement, and teaching performance.</p>
+           <h1 className="text-3xl font-extrabold text-[#0a3d3f]">Welcome back, {user?.first_name ? `${user.first_name} ${user.last_name || ''}` : 'Instructor'}!</h1>
+           <p className="text-text-secondary font-medium mt-1">Here&apos;s an overview of your courses, student engagement, and teaching performance.</p>
         </div>
         <div className="flex items-center gap-3 self-start md:self-auto flex-wrap">
           <Link href="/instructor/courses">
@@ -116,26 +116,26 @@ export default function InstructorDashboardPage() {
       </div>
 
       {isEditingProfile && (
-        <Card className="shadow-xl border-gray-100 overflow-hidden animate-in fade-in slide-in-from-top-4 duration-500">
-           <div className="bg-[#0d7377]/5 p-6 border-b border-gray-100 flex items-center justify-between">
+        <Card className="shadow-xl border-border overflow-hidden animate-in fade-in slide-in-from-top-4 duration-500">
+           <div className="bg-[#0d7377]/5 p-6 border-b border-border flex items-center justify-between">
               <div className="flex items-center gap-3">
                  <div className="w-10 h-10 rounded-full bg-[#0d7377] flex items-center justify-center text-white">
                     <User className="w-5 h-5" />
                  </div>
                  <h2 className="text-xl font-extrabold text-[#0a3d3f]">Your Professional Identity</h2>
               </div>
-              <Button variant="ghost" size="icon" onClick={() => { setIsEditingProfile(false); setAvatarPreview(null); }} className="text-gray-400 hover:text-red-500">
+              <Button variant="ghost" size="icon" onClick={() => { setIsEditingProfile(false); setAvatarPreview(null); }} className="text-text-secondary/70 hover:text-red-500">
                  <X className="w-5 h-5" />
               </Button>
            </div>
            <CardContent className="p-8">
               <div className="grid md:grid-cols-3 gap-12 text-center md:text-left">
                   <div className="flex flex-col items-center gap-4">
-                      <Label className="text-sm font-extrabold text-gray-500 uppercase tracking-widest mb-2">Display Photo</Label>
+                      <Label className="text-sm font-extrabold text-text-secondary uppercase tracking-widest mb-2">Display Photo</Label>
                       <div className="relative group">
                           <Avatar className="h-40 w-40 border-4 border-white shadow-2xl">
                              <AvatarImage src={avatarPreview || user?.avatar_url} className="object-cover" />
-                             <AvatarFallback className="bg-gray-100 text-gray-400 text-4xl">
+                             <AvatarFallback className="bg-background text-text-secondary/70 text-4xl">
                                 {user?.first_name?.[0]}
                              </AvatarFallback>
                           </Avatar>
@@ -160,7 +160,7 @@ export default function InstructorDashboardPage() {
                       <div className="grid gap-6">
                         <div className="space-y-2">
                            <Label htmlFor="firstName" className="text-xs font-black uppercase tracking-widest text-[#0d7377]">First Name</Label>
-                           <Input id="firstName" value={user?.first_name} disabled className="bg-gray-50 border-gray-200 font-bold" />
+                           <Input id="firstName" value={user?.first_name} disabled className="bg-background border-border font-bold" />
                         </div>
                         <div className="space-y-2">
                            <Label htmlFor="title" className="text-xs font-black uppercase tracking-widest text-[#0d7377]">Professional Title</Label>
@@ -171,7 +171,7 @@ export default function InstructorDashboardPage() {
                              placeholder="e.g. Senior Arabic Language Designer" 
                              className="border-[#0d7377]/20 focus:border-[#0d7377] h-12 font-bold text-[#0a3d3f]" 
                            />
-                           <p className="text-[10px] text-gray-400 font-medium">This title will be displayed next to your name on all your course cards.</p>
+                           <p className="text-[10px] text-text-secondary/70 font-medium">This title will be displayed next to your name on all your course cards.</p>
                         </div>
                         <div className="space-y-2">
                            <Label htmlFor="linkedin" className="text-xs font-black uppercase tracking-widest text-[#0d7377]">LinkedIn Profile URL</Label>
@@ -195,11 +195,11 @@ export default function InstructorDashboardPage() {
                         </div>
                       </div>
 
-                      <div className="pt-6 border-t border-gray-100 flex items-center justify-end gap-3">
+                      <div className="pt-6 border-t border-border flex items-center justify-end gap-3">
                          <Button 
                            variant="ghost" 
                            onClick={() => { setIsEditingProfile(false); setAvatarPreview(null); }}
-                           className="font-bold text-gray-400"
+                           className="font-bold text-text-secondary/70"
                          >
                            Cancel Changes
                          </Button>
@@ -226,84 +226,84 @@ export default function InstructorDashboardPage() {
       ) : (
         <>
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 pt-2">
-            <Card className="shadow-sm border-gray-200">
+            <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-extrabold text-gray-700 uppercase tracking-tighter">Total Courses</CardTitle>
+                <CardTitle className="text-sm font-extrabold text-text-primary uppercase tracking-tighter">Total Courses</CardTitle>
                 <BookOpen className="h-5 w-5 text-[#0d7377]" />
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-extrabold text-[#0a3d3f]">{courses.length}</div>
-                <p className="text-xs font-bold text-gray-500 mt-2 lowercase">all your courses</p>
+                <p className="text-xs font-bold text-text-secondary mt-2 lowercase">all your courses</p>
               </CardContent>
             </Card>
 
-            <Card className="shadow-sm border-gray-200">
+            <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-extrabold text-gray-700 uppercase tracking-tighter">Published</CardTitle>
+                <CardTitle className="text-sm font-extrabold text-text-primary uppercase tracking-tighter">Published</CardTitle>
                 <CheckCircle className="h-5 w-5 text-[#3ab795]" />
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-extrabold text-[#0a3d3f]">{stats.published}</div>
-                <p className="text-xs font-bold text-green-600 mt-2 lowercase">live and available</p>
+                <p className="text-xs font-bold text-green-600 dark:text-green-400 mt-2 lowercase">live and available</p>
               </CardContent>
             </Card>
 
-            <Card className="shadow-sm border-gray-200">
+            <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-extrabold text-gray-700 uppercase tracking-tighter">Drafts</CardTitle>
+                <CardTitle className="text-sm font-extrabold text-text-primary uppercase tracking-tighter">Drafts</CardTitle>
                 <FileEdit className="h-5 w-5 text-[#f59e0b]" />
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-extrabold text-[#0a3d3f]">{stats.drafts}</div>
-                <p className="text-xs font-bold text-orange-600 mt-2 lowercase">work in progress</p>
+                <p className="text-xs font-bold text-orange-600 dark:text-orange-400 mt-2 lowercase">work in progress</p>
               </CardContent>
             </Card>
 
-            <Card className="shadow-sm border-gray-200">
+            <Card className="shadow-sm border-border">
               <CardHeader className="flex flex-row items-center justify-between pb-2">
-                <CardTitle className="text-sm font-extrabold text-gray-700 uppercase tracking-tighter">Total Students</CardTitle>
+                <CardTitle className="text-sm font-extrabold text-text-primary uppercase tracking-tighter">Total Students</CardTitle>
                 <Users className="h-5 w-5 text-[#6366f1]" />
               </CardHeader>
               <CardContent>
                 <div className="text-3xl font-extrabold text-[#0a3d3f]">{stats.totalStudents}</div>
-                <p className="text-xs font-bold text-gray-500 mt-2 lowercase">enrolled across all courses</p>
+                <p className="text-xs font-bold text-text-secondary mt-2 lowercase">enrolled across all courses</p>
               </CardContent>
             </Card>
           </div>
 
           {/* Recent Courses */}
           <div className="grid gap-6 md:grid-cols-2 mt-4">
-            <Card className="shadow-sm border-gray-200">
+            <Card className="shadow-sm border-border">
               <CardHeader>
                 <CardTitle className="font-extrabold text-[#0a3d3f] uppercase tracking-tight">Your Courses</CardTitle>
               </CardHeader>
               <CardContent className="space-y-1">
                 {courses.length === 0 && (
-                  <p className="text-gray-400 text-sm font-bold py-6 text-center">No courses assigned to you yet.</p>
+                  <p className="text-text-secondary/70 text-sm font-bold py-6 text-center">No courses assigned to you yet.</p>
                 )}
                 {courses.slice(0, 5).map((course) => (
                   <Link
                     key={course.id}
                     href={`/instructor/courses`}
-                    className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0 hover:bg-gray-50 px-2 rounded-lg transition-colors"
+                    className="flex items-center justify-between py-3 border-b border-border last:border-0 hover:bg-background px-2 rounded-lg transition-colors"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-lg bg-gray-100 flex items-center justify-center overflow-hidden shrink-0">
+                      <div className="w-10 h-10 rounded-lg bg-background flex items-center justify-center overflow-hidden shrink-0">
                         {course.thumbnail?.url ? (
                           <img src={course.thumbnail.url} alt="" className="w-full h-full object-cover" />
                         ) : (
-                          <BookOpen className="w-4 h-4 text-gray-300" />
+                          <BookOpen className="w-4 h-4 text-text-secondary/70" />
                         )}
                       </div>
                       <div>
                         <p className="text-sm font-bold text-[#0a3d3f] truncate max-w-[200px]">{course.name}</p>
-                        <p className="text-xs text-gray-400">{course.purchased ?? 0} students</p>
+                        <p className="text-xs text-text-secondary/70">{course.purchased ?? 0} students</p>
                       </div>
                     </div>
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
                       course.status 
-                        ? 'bg-green-50 text-green-600 border border-green-100' 
-                        : 'bg-orange-50 text-orange-600 border border-orange-100'
+                        ? 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/60' 
+                        : 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-900/60'
                     }`}>
                       {course.status ? 'Live' : 'Draft'}
                     </span>

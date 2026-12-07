@@ -142,8 +142,8 @@ export default function UsersPage() {
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-[#2c1a4d]">User Management</h1>
-          <p className="text-gray-500 font-medium mt-1">View, manage and update user permissions.</p>
+          <h1 className="text-3xl font-extrabold text-text-primary">User Management</h1>
+          <p className="text-text-secondary font-medium mt-1">View, manage and update user permissions.</p>
         </div>
         <Button className="bg-[#8b3d6f] hover:bg-[#7c3663] text-white font-bold gap-2">
           <UserPlus className="w-4 h-4" />
@@ -152,19 +152,19 @@ export default function UsersPage() {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm font-bold flex items-center gap-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 rounded-lg text-sm font-bold flex items-center gap-2">
           <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse" />
           Error: {error}
         </div>
       )}
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden min-h-[400px]">
-        <div className="p-4 border-b border-gray-100 flex items-center gap-4">
+      <div className="bg-surface rounded-xl shadow-sm border border-border overflow-hidden min-h-[400px]">
+        <div className="p-4 border-b border-border flex items-center gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary/70" />
             <Input
               placeholder="Search by name or email..."
-              className="pl-10 bg-gray-50 border-gray-200 focus:bg-white transition-all"
+              className="pl-10 bg-background border-border focus:bg-surface transition-all"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -173,14 +173,14 @@ export default function UsersPage() {
         </div>
 
         <Table>
-          <TableHeader className="bg-gray-100/50">
+          <TableHeader className="bg-background/50">
             <TableRow>
-              <TableHead className="font-bold text-[#2c1a4d]">User</TableHead>
-              <TableHead className="font-bold text-[#2c1a4d]">Email</TableHead>
-              <TableHead className="font-bold text-[#2c1a4d]">Phone</TableHead>
-              <TableHead className="font-bold text-[#2c1a4d]">Role</TableHead>
-              <TableHead className="font-bold text-[#2c1a4d]">Courses</TableHead>
-              <TableHead className="font-bold text-[#2c1a4d]">Action</TableHead>
+              <TableHead className="font-bold text-text-primary">User</TableHead>
+              <TableHead className="font-bold text-text-primary">Email</TableHead>
+              <TableHead className="font-bold text-text-primary">Phone</TableHead>
+              <TableHead className="font-bold text-text-primary">Role</TableHead>
+              <TableHead className="font-bold text-text-primary">Courses</TableHead>
+              <TableHead className="font-bold text-text-primary">Action</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -193,10 +193,10 @@ export default function UsersPage() {
               const purchasedCourses: string[] = user.courses || [];
 
               return (
-                <TableRow key={user.id} className="hover:bg-gray-50/80 transition-colors border-b border-gray-50">
+                <TableRow key={user.id} className="hover:bg-background/80 transition-colors border-b border-border">
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <Avatar className="h-9 w-9 border border-gray-200 shadow-sm overflow-hidden">
+                      <Avatar className="h-9 w-9 border border-border shadow-sm overflow-hidden">
                         {avatarUrl ? (
                           <img src={avatarUrl} alt={firstName} className="w-full h-full object-cover" />
                         ) : (
@@ -207,36 +207,36 @@ export default function UsersPage() {
                         )}
                       </Avatar>
                       <div className="flex flex-col">
-                        <span className="font-bold text-[#2c1a4d] text-[15px]">
+                        <span className="font-bold text-text-primary text-[15px]">
                           {firstName} {lastName}
                         </span>
                       </div>
                     </div>
                   </TableCell>
-                  <TableCell className="text-gray-600 font-bold text-[14px]">
+                  <TableCell className="text-text-secondary font-bold text-[14px]">
                     <div className="flex items-center gap-2">
                       <Mail className="w-3.5 h-3.5 text-[#8b3d6f]/60" />
                       {user.email}
                     </div>
                   </TableCell>
-                  <TableCell className="text-gray-600 font-bold text-[14px]">
+                  <TableCell className="text-text-secondary font-bold text-[14px]">
                     {phone ? (
                       <div className="flex items-center gap-2" dir="ltr">
                         <Phone className="w-3.5 h-3.5 text-[#8b3d6f]/60" />
                         {phone}
                       </div>
                     ) : (
-                      <span className="text-gray-300">—</span>
+                      <span className="text-text-secondary/70">—</span>
                     )}
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
                         role === 'admin'
-                          ? 'bg-blue-50 text-blue-600 border border-blue-100'
+                          ? 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/60'
                           : role === 'instructor'
-                          ? 'bg-purple-50 text-purple-600 border border-purple-100'
-                          : 'bg-gray-50 text-gray-400 border border-gray-100'
+                          ? 'bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/60'
+                          : 'bg-background text-text-secondary/70 border border-border'
                       }`}>
                         {role}
                       </span>
@@ -253,28 +253,28 @@ export default function UsersPage() {
                         {purchasedCourses.length}
                       </button>
                     ) : (
-                      <span className="text-gray-300 text-sm font-bold">0</span>
+                      <span className="text-text-secondary/70 text-sm font-bold">0</span>
                     )}
                   </TableCell>
                   <TableCell className="">
                     <DropdownMenu>
                       <DropdownMenuTrigger render={
-                        <Button variant="ghost" className="h-9 w-9 p-0 hover:bg-gray-100 text-gray-400">
+                        <Button variant="ghost" className="h-9 w-9 p-0 hover:bg-background text-text-secondary/70">
                           <MoreHorizontal className="h-5 w-5" />
                         </Button>
                       } />
-                      <DropdownMenuContent align="end" className="w-56 font-bold shadow-xl border-gray-100 p-2">
+                      <DropdownMenuContent align="end" className="w-56 font-bold shadow-xl border-border p-2">
                         <DropdownMenuGroup>
-                          <DropdownMenuLabel className="text-gray-400 uppercase text-[10px] py-2 px-3 tracking-widest">User Actions</DropdownMenuLabel>
+                          <DropdownMenuLabel className="text-text-secondary/70 uppercase text-[10px] py-2 px-3 tracking-widest">User Actions</DropdownMenuLabel>
                           <DropdownMenuSeparator />
                           <DropdownMenuItem
                             onClick={() => {
                               setSelectedUserToPromote(user);
                               setPromoteDialogOpen(true);
                             }}
-                            className="gap-3 py-2.5 px-3 hover:bg-gray-50 transition-colors cursor-pointer rounded-md"
+                            className="gap-3 py-2.5 px-3 hover:bg-background transition-colors cursor-pointer rounded-md"
                           >
-                            <Shield className="w-4 h-4 text-purple-600" />
+                            <Shield className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                             <span>Promote to Instructor</span>
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
@@ -283,7 +283,7 @@ export default function UsersPage() {
                               setSelectedUserToDelete(user);
                               setDeleteDialogOpen(true);
                             }}
-                            className="gap-3 py-2.5 px-3 hover:bg-red-50 text-red-600 focus:text-red-700 transition-colors cursor-pointer rounded-md mt-1"
+                            className="gap-3 py-2.5 px-3 hover:bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 focus:text-red-700 dark:text-red-400 transition-colors cursor-pointer rounded-md mt-1"
                           >
                             <Trash2 className="w-4 h-4" />
                             <span>Delete User</span>
@@ -300,9 +300,9 @@ export default function UsersPage() {
 
         {!isDataLoading && filteredUsers.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Search className="w-12 h-12 text-gray-100 mb-4" />
-            <p className="text-gray-400 font-bold text-lg">No matches found</p>
-            <p className="text-gray-300 text-sm">Try adjusting your search criteria</p>
+            <Search className="w-12 h-12 text-border mb-4" />
+            <p className="text-text-secondary/70 font-bold text-lg">No matches found</p>
+            <p className="text-text-secondary/70 text-sm">Try adjusting your search criteria</p>
           </div>
         )}
 
@@ -318,8 +318,8 @@ export default function UsersPage() {
       <Dialog open={!!selectedUserCourses} onOpenChange={(open) => !open && setSelectedUserCourses(null)}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-[#2c1a4d] font-black text-xl">Purchased courses</DialogTitle>
-            <DialogDescription className="text-gray-500 font-medium">
+            <DialogTitle className="text-text-primary font-black text-xl">Purchased courses</DialogTitle>
+            <DialogDescription className="text-text-secondary font-medium">
               Courses owned by {selectedUserCourses?.first_name || (selectedUserCourses as any)?.user_metadata?.first_name || ""}{" "}
               {selectedUserCourses?.last_name || (selectedUserCourses as any)?.user_metadata?.last_name || ""}.
             </DialogDescription>
@@ -328,7 +328,7 @@ export default function UsersPage() {
             {(selectedUserCourses?.courses || []).map((courseId: string) => (
               <li
                 key={courseId}
-                className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100 text-sm font-bold text-[#2c1a4d]"
+                className="flex items-center gap-3 p-3 rounded-xl bg-background border border-border text-sm font-bold text-text-primary"
               >
                 <BookOpen className="w-4 h-4 text-[#8b3d6f] shrink-0" />
                 <span className="truncate">{getCourseName(courseId)}</span>
@@ -341,30 +341,30 @@ export default function UsersPage() {
       <Dialog open={promoteDialogOpen} onOpenChange={setPromoteDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-[#2c1a4d] font-black text-xl">Promote to Instructor</DialogTitle>
-            <DialogDescription className="text-gray-500 font-medium">
+            <DialogTitle className="text-text-primary font-black text-xl">Promote to Instructor</DialogTitle>
+            <DialogDescription className="text-text-secondary font-medium">
               Update {selectedUserToPromote?.first_name}'s profile to give them teaching privileges.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-6 py-4">
             <div className="space-y-2">
-              <Label htmlFor="title" className="text-[#2c1a4d] font-bold">Professional Title</Label>
+              <Label htmlFor="title" className="text-text-primary font-bold">Professional Title</Label>
               <Input
                 id="title"
                 placeholder="e.g. Senior Software Engineer"
                 value={instructorTitle}
                 onChange={(e) => setInstructorTitle(e.target.value)}
-                className="bg-gray-50 py-2 border-gray-200"
+                className="bg-background py-2 border-border"
               />
             </div>
             <div className="space-y-4">
-              <Label className="text-[#2c1a4d] font-bold">Profile Photo</Label>
+              <Label className="text-text-primary font-bold">Profile Photo</Label>
               <div className="flex items-center gap-4">
-                <Avatar className="h-16 w-16 border-2 border-gray-100 shadow-sm">
+                <Avatar className="h-16 w-16 border-2 border-border shadow-sm">
                   {instructorAvatar ? (
                     <img src={instructorAvatar} alt="preview" className="w-full h-full object-cover" />
                   ) : (
-                    <AvatarFallback className="bg-gray-100 text-gray-400 font-bold">
+                    <AvatarFallback className="bg-background text-text-secondary/70 font-bold">
                       <UserPlus className="w-6 h-6" />
                     </AvatarFallback>
                   )}
@@ -374,19 +374,19 @@ export default function UsersPage() {
                     type="file"
                     accept="image/*"
                     onChange={handleAvatarChange}
-                    className="cursor-pointer file:bg-[#8b3d6f] file:text-white file:border-0 file:rounded-md file:px-4 file:py-1 file:mr-4 file:hover:bg-[#7c3663] text-sm text-gray-500"
+                    className="cursor-pointer file:bg-[#8b3d6f] file:text-white file:border-0 file:rounded-md file:px-4 file:py-1 file:mr-4 file:hover:bg-[#7c3663] text-sm text-text-secondary"
                   />
-                  <p className="text-[11px] text-gray-400 font-medium">Max file size: 2MB. Recommended 400x400px.</p>
+                  <p className="text-[11px] text-text-secondary/70 font-medium">Max file size: 2MB. Recommended 400x400px.</p>
                 </div>
               </div>
             </div>
           </div>
-          <DialogFooter className="sm:justify-between border-t border-gray-100 pt-4">
+          <DialogFooter className="sm:justify-between border-t border-border pt-4">
             <Button
               type="button"
               variant="outline"
               onClick={() => setPromoteDialogOpen(false)}
-              className="font-bold border-gray-200"
+              className="font-bold border-border"
             >
               Cancel
             </Button>
@@ -394,7 +394,7 @@ export default function UsersPage() {
               type="button"
               onClick={handlePromote}
               disabled={isPromoting || !instructorTitle}
-              className="bg-[#fbad26] hover:bg-[#e09a1f] text-[#2c1a4d] font-bold min-w-[120px]"
+              className="bg-[#fbad26] hover:bg-[#e09a1f] text-text-primary font-bold min-w-[120px]"
             >
               {isPromoting ? (
                 <>
@@ -413,20 +413,20 @@ export default function UsersPage() {
       <Dialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-red-600 font-black text-xl flex items-center gap-2">
-              <Trash2 className="w-5 h-5 text-red-600" />
+            <DialogTitle className="text-red-600 dark:text-red-400 font-black text-xl flex items-center gap-2">
+              <Trash2 className="w-5 h-5 text-red-600 dark:text-red-400" />
               Delete User
             </DialogTitle>
-            <DialogDescription className="text-gray-500 font-medium">
+            <DialogDescription className="text-text-secondary font-medium">
               Are you sure you want to permanently delete user{" "}
-              <strong className="text-gray-800">
+              <strong className="text-text-primary">
                 {selectedUserToDelete?.first_name || (selectedUserToDelete as any)?.user_metadata?.first_name || ""}{" "}
                 {selectedUserToDelete?.last_name || (selectedUserToDelete as any)?.user_metadata?.last_name || ""}
               </strong>{" "}
               ({selectedUserToDelete?.email})? This action cannot be undone.
             </DialogDescription>
           </DialogHeader>
-          <DialogFooter className="sm:justify-between border-t border-gray-100 pt-4">
+          <DialogFooter className="sm:justify-between border-t border-border pt-4">
             <Button
               type="button"
               variant="outline"
@@ -434,7 +434,7 @@ export default function UsersPage() {
                 setDeleteDialogOpen(false);
                 setSelectedUserToDelete(null);
               }}
-              className="font-bold border-gray-200"
+              className="font-bold border-border"
             >
               Cancel
             </Button>

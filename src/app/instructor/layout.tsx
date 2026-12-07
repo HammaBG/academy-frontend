@@ -8,6 +8,7 @@ import { InstructorSidebar } from "@/components/instructor/InstructorSidebar"
 import { Loader } from "@/components/ui/Loader";
 
 import { NotificationBell } from "@/components/NotificationBell";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function InstructorLayout({ children }: { children: React.ReactNode }) {
   const [isHydrated, setIsHydrated] = useState(false);
@@ -42,14 +43,15 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
 
   return (
     <SidebarProvider defaultOpen>
-      <div className="flex min-h-screen bg-gray-100 flex-1 w-full" dir="ltr">
+      <div className="flex min-h-screen bg-background flex-1 w-full" dir="ltr">
          <InstructorSidebar />
          
-         <main className="flex-1 overflow-auto flex flex-col items-stretch bg-gray-50">
-            <header className="h-16 w-full flex items-center justify-between px-6 bg-white border-b border-gray-200 shrink-0 sticky top-0 z-10 shadow-sm">
+         <main className="flex-1 overflow-auto flex flex-col items-stretch bg-background">
+            <header className="h-16 w-full flex items-center justify-between px-6 bg-surface border-b border-border shrink-0 sticky top-0 z-10 shadow-sm">
                <SidebarTrigger className="text-[#0d7377] scale-125" />
                <div className="flex items-center gap-4">
-                 <NotificationBell align="end" />
+                 <ThemeToggle />
+                  <NotificationBell align="end" />
                </div>
             </header>
             

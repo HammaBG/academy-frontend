@@ -58,7 +58,7 @@ export function CategoryForm({ category, onSubmit, onCancel, isLoading }: Catego
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            className="bg-white border-gray-200 focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f]"
+            className="bg-surface border-border focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f]"
           />
         </div>
         <div className="space-y-2">
@@ -68,15 +68,15 @@ export function CategoryForm({ category, onSubmit, onCancel, isLoading }: Catego
             placeholder="https://example.com/image.jpg"
             value={imageUrl}
             onChange={(e) => setImageUrl(e.target.value)}
-            className="bg-white border-gray-200 focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f]"
+            className="bg-surface border-border focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f]"
           />
-          <p className="text-[10px] text-gray-400 font-medium italic">This image will be used as the background on the home page.</p>
+          <p className="text-[10px] text-text-secondary/70 font-medium italic">This image will be used as the background on the home page.</p>
         </div>
         <div className="space-y-3">
           <Label htmlFor="color">Category Theme Color</Label>
           <div className="flex flex-col gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg border border-gray-200 overflow-hidden relative flex-shrink-0 cursor-pointer">
+              <div className="w-10 h-10 rounded-lg border border-border overflow-hidden relative flex-shrink-0 cursor-pointer">
                 <input
                   id="color"
                   type="color"
@@ -95,7 +95,7 @@ export function CategoryForm({ category, onSubmit, onCancel, isLoading }: Catego
                     setColor(val);
                   }
                 }}
-                className="bg-white border-gray-200 focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f] font-mono uppercase text-sm"
+                className="bg-surface border-border focus:border-[#8b3d6f] focus:ring-1 focus:ring-[#8b3d6f] font-mono uppercase text-sm"
                 maxLength={7}
                 aria-label="Category Color Hex Code"
               />
@@ -110,7 +110,7 @@ export function CategoryForm({ category, onSubmit, onCancel, isLoading }: Catego
                   className={`w-7 h-7 rounded-full border transition-all ${
                     color.toLowerCase() === preset.toLowerCase()
                       ? "ring-2 ring-offset-2 ring-[#8b3d6f] scale-110"
-                      : "border-gray-200 hover:scale-105"
+                      : "border-border hover:scale-105"
                   }`}
                   style={{ backgroundColor: preset }}
                   aria-label={`Select preset color ${preset}`}
@@ -118,17 +118,17 @@ export function CategoryForm({ category, onSubmit, onCancel, isLoading }: Catego
               ))}
             </div>
           </div>
-          <p className="text-[10px] text-gray-400 font-medium italic">Choose a theme color for category badges, tags, and accent highlights.</p>
+          <p className="text-[10px] text-text-secondary/70 font-medium italic">Choose a theme color for category badges, tags, and accent highlights.</p>
         </div>
       </div>
 
-      <div className="flex items-center justify-end gap-3 pt-6 border-t border-gray-100">
+      <div className="flex items-center justify-end gap-3 pt-6 border-t border-border">
         <Button
           type="button"
           variant="outline"
           onClick={onCancel}
           disabled={isLoading}
-          className="font-bold border-gray-200 text-gray-600 hover:bg-gray-50"
+          className="font-bold border-border text-text-secondary hover:bg-background"
         >
           Cancel
         </Button>

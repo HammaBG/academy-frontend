@@ -27,20 +27,20 @@ export default function CreateCoursePage() {
   };
 
   return (
-    <div className="flex flex-col h-[calc(100vh-2rem)] bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm">
-      <div className="p-6 border-b border-gray-100 flex items-center justify-between">
+    <div className="flex flex-col h-[calc(100vh-2rem)] bg-surface rounded-2xl border border-border overflow-hidden shadow-sm">
+      <div className="p-6 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
             size="icon" 
             onClick={() => router.push("/admin/courses")}
-            className="text-gray-400 hover:text-[#8b3d6f] hover:bg-purple-50"
+            className="text-text-secondary/70 hover:text-[#8b3d6f] hover:bg-purple-50 dark:bg-purple-950/40"
           >
             <ChevronLeft className="w-6 h-6" />
           </Button>
           <div>
-            <h1 className="text-2xl font-extrabold text-[#2c1a4d]">Create New Course</h1>
-            <p className="text-sm text-gray-500 font-medium">Design your curriculum and launch a new learning experience.</p>
+            <h1 className="text-2xl font-extrabold text-text-primary">Create New Course</h1>
+            <p className="text-sm text-text-secondary font-medium">Design your curriculum and launch a new learning experience.</p>
           </div>
         </div>
       </div>

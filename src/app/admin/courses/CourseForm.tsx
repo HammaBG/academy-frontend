@@ -504,9 +504,9 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-50/50">
+    <div className="flex flex-col h-full bg-background/50">
       {/* Tab Switcher */}
-      <div className="flex p-4 gap-2 bg-white border-b border-gray-100 sticky top-0 z-10 overflow-x-auto">
+      <div className="flex p-4 gap-2 bg-surface border-b border-border sticky top-0 z-10 overflow-x-auto">
         {[
           { id: "general", label: "General Info", icon: BookOpen },
           { id: "syllabus", label: "Syllabus / Content", icon: Video },
@@ -520,7 +520,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
               "flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-bold transition-all shrink-0",
               activeTab === tab.id
                 ? "bg-[#8b3d6f] text-white shadow-lg shadow-purple-200 scale-105"
-                : "bg-white text-gray-500 hover:bg-gray-100 border border-gray-100"
+                : "bg-surface text-text-secondary hover:bg-background border border-border"
             )}
           >
             <tab.icon className="w-4 h-4" />
@@ -535,36 +535,36 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Course Title <span className="text-red-500 font-bold">*</span></Label>
+                  <Label className="text-text-primary font-bold">Course Title <span className="text-red-500 font-bold">*</span></Label>
                   <Input name="name" value={formData.name} onChange={handleChange} placeholder="Course Name" required />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Custom URL Slug (Optional)</Label>
+                  <Label className="text-text-primary font-bold">Custom URL Slug (Optional)</Label>
                   <Input
                     name="url"
                     value={formData.url || ""}
                     onChange={handleChange}
                     placeholder="e.g. course-name"
                   />
-                  <p className="text-[11px] text-gray-400 font-mono">
+                  <p className="text-[11px] text-text-secondary/70 font-mono">
                     Link: /courses/{formData.url || "auto-generated-slug"}
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Short Description <span className="text-red-500 font-bold">*</span></Label>
+                  <Label className="text-text-primary font-bold">Short Description <span className="text-red-500 font-bold">*</span></Label>
                   <Textarea name="short_description" value={formData.short_description} onChange={handleChange} placeholder="A catchy summary for calculations..." className="min-h-[100px]" required />
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-[#2c1a4d] font-bold">Price (TND)</Label>
+                    <Label className="text-text-primary font-bold">Price (TND)</Label>
                     <Input type="number" name="price" value={formData.price} onChange={handleChange} />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[#2c1a4d] font-bold">Estimated Price (TND)</Label>
+                    <Label className="text-text-primary font-bold">Estimated Price (TND)</Label>
                     <Input type="number" name="estimated_price" value={formData.estimated_price} onChange={handleChange} />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-[#2c1a4d] font-bold text-amber-700">Pre-Reg Discount (%)</Label>
+                    <Label className="text-text-primary font-bold text-amber-700 dark:text-amber-400">Pre-Reg Discount (%)</Label>
                     <Input
                       type="number"
                       name="preregistration_discount"
@@ -573,7 +573,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                       min={0}
                       max={100}
                       placeholder="e.g. 20"
-                      className="border-amber-200 focus:border-amber-500"
+                      className="border-amber-200 dark:border-amber-900/60 focus:border-amber-500"
                     />
                   </div>
                 </div>
@@ -581,8 +581,8 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Course Thumbnail</Label>
-                  <div className="relative group aspect-video rounded-2xl border-2 border-dashed border-gray-200 bg-white flex flex-col items-center justify-center overflow-hidden transition-all hover:border-[#8b3d6f] hover:bg-purple-50/30">
+                  <Label className="text-text-primary font-bold">Course Thumbnail</Label>
+                  <div className="relative group aspect-video rounded-2xl border-2 border-dashed border-border bg-surface flex flex-col items-center justify-center overflow-hidden transition-all hover:border-[#8b3d6f] hover:bg-purple-50/30">
                     {imagePreview ? (
                       <>
                         <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
@@ -594,20 +594,20 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                       </>
                     ) : (
                       <div className="flex flex-col items-center gap-2">
-                        <ImageIcon className="w-12 h-12 text-gray-300" />
-                        <span className="text-sm font-bold text-gray-400">Upload Banner Image</span>
+                        <ImageIcon className="w-12 h-12 text-text-secondary/70" />
+                        <span className="text-sm font-bold text-text-secondary/70">Upload Banner Image</span>
                       </div>
                     )}
                     <input type="file" accept="image/*" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer" />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Category <span className="text-red-500 font-bold">*</span></Label>
+                  <Label className="text-text-primary font-bold">Category <span className="text-red-500 font-bold">*</span></Label>
                   <select
                     name="categories"
                     value={formData.categories}
                     onChange={handleChange}
-                    className="w-full h-10 px-3 rounded-md border border-gray-200 bg-white text-sm focus:outline-none focus:ring-1 focus:ring-[#8b3d6f]"
+                    className="w-full h-10 px-3 rounded-md border border-border bg-surface text-sm focus:outline-none focus:ring-1 focus:ring-[#8b3d6f]"
                     required
                   >
                     <option value="">Select a category</option>
@@ -622,7 +622,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
             </div>
 
             <div className="space-y-2">
-              <Label className="text-[#2c1a4d] font-bold">Full Course Description <span className="text-red-500 font-bold">*</span></Label>
+              <Label className="text-text-primary font-bold">Full Course Description <span className="text-red-500 font-bold">*</span></Label>
               <Textarea name="description" value={formData.description} onChange={handleChange} className="min-h-[200px]" placeholder="Explain what your course is about in detail..." required />
             </div>
           </div>
@@ -630,9 +630,9 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
         {activeTab === "details" && (
           <div className="space-y-8 animate-in fade-in slide-in-from-bottom-2">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+            <div className="bg-surface p-6 rounded-2xl shadow-sm border border-border space-y-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-extrabold text-[#2c1a4d]">What students will learn <span className="text-red-500 font-bold">*</span></h3>
+                <h3 className="text-lg font-extrabold text-text-primary">What students will learn <span className="text-red-500 font-bold">*</span></h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => addListItem("benefits")} className="font-bold gap-2">
                   <Plus className="w-4 h-4" /> Add Benefit
                 </Button>
@@ -640,16 +640,16 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
               {formData.benefits?.map((benefit, idx) => (
                 <div key={idx} className="flex gap-2">
                   <Input value={benefit.title} onChange={(e) => handleListChange(idx, e.target.value, "benefits")} placeholder="Define a benefit..." />
-                  <Button type="button" variant="ghost" size="icon" onClick={() => removeListItem(idx, "benefits")} className="text-red-400 hover:text-red-600">
+                  <Button type="button" variant="ghost" size="icon" onClick={() => removeListItem(idx, "benefits")} className="text-red-400 hover:text-red-600 dark:text-red-400">
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 </div>
               ))}
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 space-y-4">
+            <div className="bg-surface p-6 rounded-2xl shadow-sm border border-border space-y-4">
               <div className="flex items-center justify-between mb-2">
-                <h3 className="text-lg font-extrabold text-[#2c1a4d]">Prerequisites <span className="text-red-500 font-bold">*</span></h3>
+                <h3 className="text-lg font-extrabold text-text-primary">Prerequisites <span className="text-red-500 font-bold">*</span></h3>
                 <Button type="button" variant="outline" size="sm" onClick={() => addListItem("prerequisites")} className="font-bold gap-2">
                   <Plus className="w-4 h-4" /> Add Prerequisite
                 </Button>
@@ -657,7 +657,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
               {formData.prerequisites?.map((pre, idx) => (
                 <div key={idx} className="flex gap-2">
                   <Input value={pre.title} onChange={(e) => handleListChange(idx, e.target.value, "prerequisites")} placeholder="Define a prerequisite" />
-                  <Button type="button" variant="ghost" size="icon" onClick={() => removeListItem(idx, "prerequisites")} className="text-red-400 hover:text-red-600">
+                  <Button type="button" variant="ghost" size="icon" onClick={() => removeListItem(idx, "prerequisites")} className="text-red-400 hover:text-red-600 dark:text-red-400">
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 </div>
@@ -670,8 +670,8 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
           <div className="space-y-6 animate-in fade-in slide-in-from-bottom-2">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-xl font-extrabold text-[#2c1a4d]">Curriculum & Section Management</h3>
-                <p className="text-xs text-gray-500 font-medium">Create sections / chapters and organize multiple lessons & videos under each section.</p>
+                <h3 className="text-xl font-extrabold text-text-primary">Curriculum & Section Management</h3>
+                <p className="text-xs text-text-secondary font-medium">Create sections / chapters and organize multiple lessons & videos under each section.</p>
               </div>
               <Button type="button" onClick={addSectionGroup} className="bg-[#8b3d6f] hover:bg-[#7c3663] text-white font-bold gap-2">
                 <Plus className="w-4 h-4" /> Add New Section
@@ -681,9 +681,9 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
             {sectionGroups.map((group, secIdx) => {
               const isCollapsed = collapsedSections[secIdx];
               return (
-                <div key={secIdx} className="bg-white rounded-2xl border-2 border-purple-100/80 overflow-hidden shadow-sm transition-all hover:border-[#8b3d6f]/40">
+                <div key={secIdx} className="bg-surface rounded-2xl border-2 border-purple-100 dark:border-purple-900/60/80 overflow-hidden shadow-sm transition-all hover:border-[#8b3d6f]/40">
                   {/* Section Header */}
-                  <div className="bg-gradient-to-r from-purple-50/70 to-pink-50/30 p-4 border-b border-purple-100/70 flex items-center justify-between">
+                  <div className="bg-gradient-to-r from-purple-50/70 to-pink-50/30 p-4 border-b border-purple-100 dark:border-purple-900/60/70 flex items-center justify-between">
                     <div className="flex items-center gap-3 flex-1 mr-4">
                       <span className="w-8 h-8 rounded-xl bg-[#8b3d6f] text-white flex items-center justify-center font-black text-sm shrink-0 shadow-sm shadow-purple-200">
                         {secIdx + 1}
@@ -692,10 +692,10 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         <Input
                           value={group.section_title}
                           onChange={(e) => updateSectionTitle(secIdx, e.target.value)}
-                          className="font-extrabold bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#8b3d6f] text-[#2c1a4d] p-1.5 h-auto text-base sm:text-lg max-w-md rounded-lg"
+                          className="font-extrabold bg-transparent border-none focus-visible:ring-1 focus-visible:ring-[#8b3d6f] text-text-primary p-1.5 h-auto text-base sm:text-lg max-w-md rounded-lg"
                           placeholder={`Section ${secIdx + 1} Title (e.g., Chapter 1: Foundations)`}
                         />
-                        <p className="text-[11px] text-gray-400 font-semibold px-1.5">
+                        <p className="text-[11px] text-text-secondary/70 font-semibold px-1.5">
                           {group.lessons.length} {group.lessons.length === 1 ? "Lesson" : "Lessons"} in this section
                         </p>
                       </div>
@@ -707,7 +707,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         variant="outline"
                         size="sm"
                         onClick={() => addLessonToSection(secIdx)}
-                        className="bg-white border-purple-200 text-[#8b3d6f] hover:bg-purple-50 font-bold text-xs gap-1.5 h-9"
+                        className="bg-surface border-purple-200 dark:border-purple-900/60 text-[#8b3d6f] hover:bg-purple-50 dark:bg-purple-950/40 font-bold text-xs gap-1.5 h-9"
                       >
                         <Plus className="w-3.5 h-3.5" /> Add Lesson
                       </Button>
@@ -716,7 +716,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         variant="ghost"
                         size="icon"
                         onClick={() => toggleCollapseSection(secIdx)}
-                        className="text-gray-500 hover:text-[#8b3d6f] h-9 w-9"
+                        className="text-text-secondary hover:text-[#8b3d6f] h-9 w-9"
                         title={isCollapsed ? "Expand Section" : "Collapse Section"}
                       >
                         <ChevronDown className={cn("w-4 h-4 transition-transform duration-200", isCollapsed ? "" : "rotate-180")} />
@@ -726,7 +726,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         variant="ghost"
                         size="icon"
                         onClick={() => removeSectionGroup(secIdx)}
-                        className="text-gray-400 hover:text-red-600 h-9 w-9"
+                        className="text-text-secondary/70 hover:text-red-600 dark:text-red-400 h-9 w-9"
                         title="Delete entire section"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -736,7 +736,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
                   {/* Section Content: Nested Lessons */}
                   {!isCollapsed && (
-                    <div className="p-4 sm:p-6 space-y-4 bg-gray-50/30">
+                    <div className="p-4 sm:p-6 space-y-4 bg-background/30">
                       {group.lessons.map((lesson, lessonIdx) => {
                         const lessonKey = `${secIdx}-${lessonIdx}`;
                         const isUploading = uploadingLesson[lessonKey];
@@ -745,21 +745,21 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         return (
                           <div
                             key={lessonIdx}
-                            className="bg-white rounded-xl border border-gray-200 p-4 sm:p-5 shadow-sm space-y-4 hover:border-purple-200 transition-colors"
+                            className="bg-surface rounded-xl border border-border p-4 sm:p-5 shadow-sm space-y-4 hover:border-purple-200 dark:border-purple-900/60 transition-colors"
                           >
-                            <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                            <div className="flex items-center justify-between border-b border-border pb-3">
                               <div className="flex items-center gap-2.5">
-                                <span className="w-6 h-6 rounded-md bg-purple-100 text-[#8b3d6f] font-bold text-xs flex items-center justify-center">
+                                <span className="w-6 h-6 rounded-md bg-purple-100 dark:bg-purple-950/50 text-[#8b3d6f] font-bold text-xs flex items-center justify-center">
                                   {secIdx + 1}.{lessonIdx + 1}
                                 </span>
-                                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Lesson Details</span>
+                                <span className="text-xs font-bold text-text-secondary uppercase tracking-wider">Lesson Details</span>
                               </div>
                               <Button
                                 type="button"
                                 variant="ghost"
                                 size="sm"
                                 onClick={() => removeLesson(secIdx, lessonIdx)}
-                                className="text-gray-400 hover:text-red-600 h-7 px-2 text-xs font-bold gap-1"
+                                className="text-text-secondary/70 hover:text-red-600 dark:text-red-400 h-7 px-2 text-xs font-bold gap-1"
                               >
                                 <Trash2 className="w-3.5 h-3.5" /> Remove Lesson
                               </Button>
@@ -768,7 +768,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
                               <div className="space-y-3">
                                 <div className="space-y-1.5">
-                                  <Label className="text-[#2c1a4d] font-bold text-xs uppercase tracking-wider">
+                                  <Label className="text-text-primary font-bold text-xs uppercase tracking-wider">
                                     Lesson Title
                                   </Label>
                                   <Input
@@ -780,18 +780,18 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
                                 <div className="space-y-1.5">
                                   <div className="flex items-center justify-between">
-                                    <Label className="text-[#2c1a4d] font-bold text-xs uppercase tracking-wider">
+                                    <Label className="text-text-primary font-bold text-xs uppercase tracking-wider">
                                       Lesson Video (Mux Stream)
                                     </Label>
                                     {lesson.video_url && (
-                                      <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200">
+                                      <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200 dark:border-emerald-900/60">
                                         <Check className="w-3 h-3" /> Ready
                                       </span>
                                     )}
                                   </div>
 
                                   {/* Direct Upload to Mux Button & Drag Zone */}
-                                  <div className="relative border-2 border-dashed border-gray-200 hover:border-[#8b3d6f] transition-all rounded-xl p-3 bg-gray-50/60 flex flex-col items-center justify-center text-center gap-2 group cursor-pointer">
+                                  <div className="relative border-2 border-dashed border-border hover:border-[#8b3d6f] transition-all rounded-xl p-3 bg-background/60 flex flex-col items-center justify-center text-center gap-2 group cursor-pointer">
                                     <input
                                       type="file"
                                       accept="video/*"
@@ -811,7 +811,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                                           </span>
                                           <span>{progress}%</span>
                                         </div>
-                                        <div className="w-full bg-gray-200 h-2 rounded-full overflow-hidden">
+                                        <div className="w-full bg-border h-2 rounded-full overflow-hidden">
                                           <div
                                             className="bg-[#8b3d6f] h-full transition-all duration-300 rounded-full"
                                             style={{ width: `${progress}%` }}
@@ -820,14 +820,14 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                                       </div>
                                     ) : (
                                       <div className="flex items-center gap-2 py-1">
-                                        <div className="w-8 h-8 rounded-lg bg-purple-50 text-[#8b3d6f] flex items-center justify-center group-hover:scale-110 transition-transform">
+                                        <div className="w-8 h-8 rounded-lg bg-purple-50 dark:bg-purple-950/40 text-[#8b3d6f] flex items-center justify-center group-hover:scale-110 transition-transform">
                                           <Upload className="w-4 h-4" />
                                         </div>
                                         <div className="text-left">
-                                          <p className="text-xs font-bold text-[#2c1a4d]">
+                                          <p className="text-xs font-bold text-text-primary">
                                             {lesson.video_url ? "Replace Video (Upload to Mux)" : "Upload Video to Mux"}
                                           </p>
-                                          <p className="text-[10px] text-gray-400">Click or drop MP4, MOV, WEBM</p>
+                                          <p className="text-[10px] text-text-secondary/70">Click or drop MP4, MOV, WEBM</p>
                                         </div>
                                       </div>
                                     )}
@@ -835,7 +835,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
                                   {/* Or paste direct Mux Playback ID / Video URL */}
                                   <div className="flex items-center gap-2 pt-1">
-                                    <div className="bg-gray-100 p-2 rounded-lg flex items-center justify-center shrink-0">
+                                    <div className="bg-background p-2 rounded-lg flex items-center justify-center shrink-0">
                                       <Video className="w-4 h-4 text-[#8b3d6f]" />
                                     </div>
                                     <Input
@@ -850,7 +850,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
 
                               <div className="space-y-3">
                                 <div className="space-y-1.5">
-                                  <Label className="text-[#2c1a4d] font-bold text-xs uppercase tracking-wider">
+                                  <Label className="text-text-primary font-bold text-xs uppercase tracking-wider">
                                     Lesson Description / Notes
                                   </Label>
                                   <Textarea
@@ -862,7 +862,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                                 </div>
                                 <div className="flex items-center gap-3">
                                   <div className="flex-1 space-y-1">
-                                    <Label className="text-[#2c1a4d] font-bold text-[11px] uppercase tracking-wider">
+                                    <Label className="text-text-primary font-bold text-[11px] uppercase tracking-wider">
                                       Duration in seconds (Optional)
                                     </Label>
                                     <Input
@@ -884,7 +884,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         type="button"
                         variant="outline"
                         onClick={() => addLessonToSection(secIdx)}
-                        className="w-full py-3 border-dashed border-2 border-purple-200 hover:border-[#8b3d6f] hover:bg-purple-50/50 text-[#8b3d6f] font-bold text-xs gap-2 rounded-xl"
+                        className="w-full py-3 border-dashed border-2 border-purple-200 dark:border-purple-900/60 hover:border-[#8b3d6f] hover:bg-purple-50/50 text-[#8b3d6f] font-bold text-xs gap-2 rounded-xl"
                       >
                         <Plus className="w-4 h-4" /> Add Another Lesson to &ldquo;{group.section_title || `Section ${secIdx + 1}`}&rdquo;
                       </Button>
@@ -895,10 +895,10 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
             })}
 
             {sectionGroups.length === 0 && (
-              <div className="py-20 text-center border-2 border-dashed border-gray-200 rounded-2xl bg-white space-y-3">
-                <Video className="w-12 h-12 text-gray-200 mx-auto" />
-                <p className="font-bold text-gray-500">No sections added yet</p>
-                <p className="text-sm text-gray-400">Click &quot;Add New Section&quot; above to create chapters and lessons.</p>
+              <div className="py-20 text-center border-2 border-dashed border-border rounded-2xl bg-surface space-y-3">
+                <Video className="w-12 h-12 text-border mx-auto" />
+                <p className="font-bold text-text-secondary">No sections added yet</p>
+                <p className="text-sm text-text-secondary/70">Click &quot;Add New Section&quot; above to create chapters and lessons.</p>
                 <Button type="button" onClick={addSectionGroup} className="bg-[#8b3d6f] hover:bg-[#7c3663] text-white font-bold gap-2">
                   <Plus className="w-4 h-4" /> Add First Section
                 </Button>
@@ -912,12 +912,12 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="space-y-6">
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Course Level <span className="text-red-500 font-bold">*</span></Label>
+                  <Label className="text-text-primary font-bold">Course Level <span className="text-red-500 font-bold">*</span></Label>
                   <select
                     name="level"
                     value={formData.level}
                     onChange={handleChange}
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#8b3d6f]"
+                    className="w-full rounded-lg border border-border bg-surface px-3 py-2 text-sm font-medium focus:outline-none focus:ring-1 focus:ring-[#8b3d6f]"
                   >
                     <option>Beginner</option>
                     <option>Intermediate</option>
@@ -925,11 +925,11 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                   </select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Tags <span className="text-red-500 font-bold">*</span></Label>
+                  <Label className="text-text-primary font-bold">Tags <span className="text-red-500 font-bold">*</span></Label>
                   <Input name="tags" value={formData.tags} onChange={handleChange} placeholder="family, relationship" required />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-[#2c1a4d] font-bold">Display Order (Sorting)</Label>
+                  <Label className="text-text-primary font-bold">Display Order (Sorting)</Label>
                   <Input 
                     type="number" 
                     name="display_order" 
@@ -938,7 +938,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                     min={0}
                     placeholder="e.g. 1 (lower numbers appear first)" 
                   />
-                  <p className="text-[11px] text-gray-400 font-medium">
+                  <p className="text-[11px] text-text-secondary/70 font-medium">
                     Courses are ordered from 1 to last (1 = first on homepage & catalog).
                   </p>
                 </div>
@@ -946,9 +946,9 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
               <div className="space-y-6">
                 <div className="space-y-2">
                   <div className="flex items-center justify-between">
-                    <Label className="text-[#2c1a4d] font-bold text-xs uppercase tracking-wider">Demo / Teaser Video</Label>
+                    <Label className="text-text-primary font-bold text-xs uppercase tracking-wider">Demo / Teaser Video</Label>
                     {formData.demo_url && (
-                      <span className="text-[11px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200">
+                      <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40 px-2 py-0.5 rounded-full flex items-center gap-1 border border-emerald-200 dark:border-emerald-900/60">
                         <Check className="w-3 h-3" /> Ready
                       </span>
                     )}
@@ -957,7 +957,7 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                   {/* YouTube Demo Video Input */}
                   <div className="space-y-2">
                     <div className="flex items-center gap-2">
-                      <div className="bg-red-50 text-red-600 p-2 rounded-lg flex items-center justify-center shrink-0 border border-red-200">
+                      <div className="bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 p-2 rounded-lg flex items-center justify-center shrink-0 border border-red-200 dark:border-red-900/60">
                         <Video className="w-4 h-4" />
                       </div>
                       <Input
@@ -965,10 +965,10 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                         value={formData.demo_url || ""}
                         onChange={handleChange}
                         placeholder="Paste YouTube Video URL (e.g. https://www.youtube.com/watch?v=... or youtu.be/...)"
-                        className="text-xs h-10 border-gray-200 focus:border-red-500"
+                        className="text-xs h-10 border-border focus:border-red-500"
                       />
                     </div>
-                    <p className="text-[11px] text-gray-500 font-medium">
+                    <p className="text-[11px] text-text-secondary font-medium">
                       The demo preview video will be embedded directly from YouTube (supports standard watch URLs, youtu.be links, Shorts, and video IDs).
                     </p>
                   </div>
@@ -976,11 +976,11 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
                 <div className="flex gap-8 pt-6">
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" name="status" checked={formData.status} onChange={handleChange} className="w-5 h-5 accent-[#8b3d6f] rounded" />
-                    <span className="font-bold text-[#2c1a4d]">Publish Online</span>
+                    <span className="font-bold text-text-primary">Publish Online</span>
                   </label>
                   <label className="flex items-center gap-3 cursor-pointer">
                     <input type="checkbox" name="ready" checked={formData.ready} onChange={handleChange} className="w-5 h-5 accent-[#8b3d6f] rounded" />
-                    <span className="font-bold text-[#2c1a4d]">Mark as Ready</span>
+                    <span className="font-bold text-text-primary">Mark as Ready</span>
                   </label>
                 </div>
               </div>
@@ -990,13 +990,13 @@ export function CourseForm({ course, onSubmit, onCancel, isLoading }: CourseForm
       </form>
 
       {/* Persistence Bar */}
-      <div className="p-6 bg-white border-t border-gray-100 flex items-center justify-between">
-        <Button type="button" variant="ghost" onClick={onCancel} className="font-bold text-gray-400">
+      <div className="p-6 bg-surface border-t border-border flex items-center justify-between">
+        <Button type="button" variant="ghost" onClick={onCancel} className="font-bold text-text-secondary/70">
           Discard Changes
         </Button>
         <div className="flex items-center gap-3">
           <div className="text-right mr-4 hidden md:block">
-            <p className="text-[10px] uppercase font-bold text-gray-400 tracking-wider font-mono">Status</p>
+            <p className="text-[10px] uppercase font-bold text-text-secondary/70 tracking-wider font-mono">Status</p>
             <p className="text-xs font-bold text-[#8b3d6f]">{formData.status ? "LIVE PRODUCTION" : "LOCAL DRAFT"}</p>
           </div>
           <Button

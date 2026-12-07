@@ -143,7 +143,7 @@ export default function InstructorConsultationsPage() {
             <h1 className="text-2xl sm:text-3xl font-black text-text-primary tracking-tight">
               الاستشارات والرسائل السرية
             </h1>
-            <span className="flex items-center gap-1 text-[11px] font-black bg-emerald-500/10 text-emerald-600 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+            <span className="flex items-center gap-1 text-[11px] font-black bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>خصوصية 100%</span>
             </span>
@@ -256,10 +256,10 @@ export default function InstructorConsultationsPage() {
                         className={cn(
                           "px-2 py-0.5 rounded-full text-[9px] font-black",
                           item.status === "answered"
-                            ? "bg-emerald-500/15 text-emerald-600"
+                            ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
                             : item.status === "closed"
-                            ? "bg-gray-500/15 text-gray-500"
-                            : "bg-amber-500/15 text-amber-600"
+                            ? "bg-gray-500/15 text-text-secondary"
+                            : "bg-amber-500/15 text-amber-600 dark:text-amber-400"
                         )}
                       >
                         {item.status === "answered" ? "تم الرد" : item.status === "closed" ? "مغلقة" : "جديدة"}

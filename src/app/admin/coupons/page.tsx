@@ -190,11 +190,11 @@ export default function AdminCouponsPage() {
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-black text-gray-900 tracking-tight flex items-center gap-2">
+          <h1 className="text-2xl font-black text-text-primary tracking-tight flex items-center gap-2">
             <Tag className="w-7 h-7 text-[#8b3d6f]" />
             <span>إدارة أكواد الخصم والكوبونات</span>
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="text-sm text-text-secondary mt-1">
             أنشئ حملات ترويجية وأكواد خصم (نسبة مئوية أو قيمة ثابتة) لزيادة مبيعات الكورسات.
           </p>
         </div>
@@ -210,84 +210,84 @@ export default function AdminCouponsPage() {
 
       {/* Search and Stats Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex items-center gap-4">
+        <div className="bg-surface p-5 rounded-2xl border border-border/80 shadow-sm flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#8b3d6f]/10 text-[#8b3d6f] flex items-center justify-center">
             <Tag className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-2xl font-black text-gray-900">{coupons.length}</div>
-            <div className="text-xs font-semibold text-gray-500">إجمالي الأكواد</div>
+            <div className="text-2xl font-black text-text-primary">{coupons.length}</div>
+            <div className="text-xs font-semibold text-text-secondary">إجمالي الأكواد</div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+        <div className="bg-surface p-5 rounded-2xl border border-border/80 shadow-sm flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
             <CheckCircle className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-2xl font-black text-emerald-600">
+            <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
               {coupons.filter((c) => c.active).length}
             </div>
-            <div className="text-xs font-semibold text-gray-500">أكواد مفعّلة حالياً</div>
+            <div className="text-xs font-semibold text-text-secondary">أكواد مفعّلة حالياً</div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+        <div className="bg-surface p-5 rounded-2xl border border-border/80 shadow-sm flex items-center gap-4">
+          <div className="w-12 h-12 rounded-xl bg-purple-50 dark:bg-purple-950/40 text-purple-600 dark:text-purple-400 flex items-center justify-center">
             <Users className="w-6 h-6" />
           </div>
           <div>
-            <div className="text-2xl font-black text-purple-600">
+            <div className="text-2xl font-black text-purple-600 dark:text-purple-400">
               {coupons.reduce((sum, c) => sum + (c.usedCount || 0), 0)}
             </div>
-            <div className="text-xs font-semibold text-gray-500">مرات الاستخدام الإجمالية</div>
+            <div className="text-xs font-semibold text-text-secondary">مرات الاستخدام الإجمالية</div>
           </div>
         </div>
 
-        <div className="bg-white p-5 rounded-2xl border border-gray-200/80 shadow-sm flex items-center gap-4">
+        <div className="bg-surface p-5 rounded-2xl border border-border/80 shadow-sm flex items-center gap-4">
           <div className="relative w-full">
-            <Search className="w-4 h-4 text-gray-400 absolute right-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-text-secondary/70 absolute right-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="ابحث برمز الكوبون..."
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
-              className="w-full pl-3 pr-9 py-2.5 text-sm rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#8b3d6f]/20 focus:border-[#8b3d6f] transition-all"
+              className="w-full pl-3 pr-9 py-2.5 text-sm rounded-xl border border-border bg-background focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[#8b3d6f]/20 focus:border-[#8b3d6f] transition-all"
             />
           </div>
         </div>
       </div>
 
       {/* Coupons Table */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-border shadow-sm overflow-hidden">
         {isLoading && coupons.length === 0 ? (
-          <div className="p-16 flex flex-col items-center justify-center gap-3 text-gray-500">
+          <div className="p-16 flex flex-col items-center justify-center gap-3 text-text-secondary">
             <Loader2 className="w-8 h-8 animate-spin text-[#8b3d6f]" />
             <span className="text-sm font-bold">جاري تحميل الكوبونات...</span>
           </div>
         ) : filteredCoupons.length === 0 ? (
-          <div className="p-16 flex flex-col items-center justify-center gap-3 text-gray-500 text-center">
-            <div className="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center text-gray-400">
+          <div className="p-16 flex flex-col items-center justify-center gap-3 text-text-secondary text-center">
+            <div className="w-16 h-16 rounded-full bg-background flex items-center justify-center text-text-secondary/70">
               <Tag className="w-8 h-8" />
             </div>
-            <h3 className="text-base font-bold text-gray-900">لا توجد أكواد خصم</h3>
-            <p className="text-xs text-gray-500 max-w-sm">
+            <h3 className="text-base font-bold text-text-primary">لا توجد أكواد خصم</h3>
+            <p className="text-xs text-text-secondary max-w-sm">
               لم تقم بإنشاء أي كوبونات ترويجية بعد. اضغط على زر &quot;إنشاء كود خصم جديد&quot; للبدء.
             </p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-gray-50/75 border-b border-gray-200">
+              <TableHeader className="bg-background/75 border-b border-border">
                 <TableRow>
-                  <TableHead className="text-right font-black text-gray-700">رمز الكوبون</TableHead>
-                  <TableHead className="text-right font-black text-gray-700">نوع وقيمة الخصم</TableHead>
-                  <TableHead className="text-right font-black text-gray-700">مرات الاستخدام</TableHead>
-                  <TableHead className="text-right font-black text-gray-700">الحد الأدنى</TableHead>
-                  <TableHead className="text-right font-black text-gray-700">تاريخ الانتهاء</TableHead>
-                  <TableHead className="text-right font-black text-gray-700">الكورسات المشمولة</TableHead>
-                  <TableHead className="text-center font-black text-gray-700">الحالة</TableHead>
-                  <TableHead className="text-center font-black text-gray-700">إجراءات</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">رمز الكوبون</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">نوع وقيمة الخصم</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">مرات الاستخدام</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">الحد الأدنى</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">تاريخ الانتهاء</TableHead>
+                  <TableHead className="text-right font-black text-text-primary">الكورسات المشمولة</TableHead>
+                  <TableHead className="text-center font-black text-text-primary">الحالة</TableHead>
+                  <TableHead className="text-center font-black text-text-primary">إجراءات</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -298,24 +298,24 @@ export default function AdminCouponsPage() {
                     coupon.usageLimit && coupon.usageLimit > 0 && coupon.usedCount >= coupon.usageLimit;
 
                   return (
-                    <TableRow key={coupon.id} className="hover:bg-gray-50/50 transition-colors">
+                    <TableRow key={coupon.id} className="hover:bg-background/50 transition-colors">
                       {/* Code */}
-                      <TableCell className="font-mono font-black text-base text-gray-900">
+                      <TableCell className="font-mono font-black text-base text-text-primary">
                         <div className="flex items-center gap-2">
-                          <span className="px-2.5 py-1 bg-gray-100 rounded-lg border border-gray-200 tracking-wider">
+                          <span className="px-2.5 py-1 bg-background rounded-lg border border-border tracking-wider">
                             {coupon.code}
                           </span>
                           <button
                             type="button"
                             onClick={() => handleCopyCode(coupon.code)}
-                            className="p-1 hover:bg-gray-100 rounded-md text-gray-400 hover:text-gray-700 transition-colors"
+                            className="p-1 hover:bg-background rounded-md text-text-secondary/70 hover:text-text-primary transition-colors"
                             title="نسخ الرمز"
                           >
                             <Copy className="w-3.5 h-3.5" />
                           </button>
                         </div>
                         {coupon.description && (
-                          <div className="text-[11px] font-sans font-normal text-gray-500 mt-1 truncate max-w-xs">
+                          <div className="text-[11px] font-sans font-normal text-text-secondary mt-1 truncate max-w-xs">
                             {coupon.description}
                           </div>
                         )}
@@ -337,59 +337,59 @@ export default function AdminCouponsPage() {
                           )}
                         </div>
                         {coupon.maxDiscountAmount && coupon.discountType === "percentage" && (
-                          <div className="text-[10px] text-gray-500 mt-0.5">
+                          <div className="text-[10px] text-text-secondary mt-0.5">
                             أقصى خصم: {coupon.maxDiscountAmount} د.ت
                           </div>
                         )}
                       </TableCell>
 
                       {/* Usage */}
-                      <TableCell className="text-sm font-semibold text-gray-700">
+                      <TableCell className="text-sm font-semibold text-text-primary">
                         <span>{coupon.usedCount || 0}</span>
-                        <span className="text-gray-400">
+                        <span className="text-text-secondary/70">
                           {coupon.usageLimit && coupon.usageLimit > 0
                             ? ` / ${coupon.usageLimit}`
                             : " (بلا حد)"}
                         </span>
                         {isLimitReached && (
-                          <div className="text-[10px] text-amber-600 font-bold mt-0.5">
+                          <div className="text-[10px] text-amber-600 dark:text-amber-400 font-bold mt-0.5">
                             مستنفذ بالكامل
                           </div>
                         )}
                       </TableCell>
 
                       {/* Min order */}
-                      <TableCell className="text-sm text-gray-700 font-semibold">
+                      <TableCell className="text-sm text-text-primary font-semibold">
                         {coupon.minOrderAmount ? `${coupon.minOrderAmount} د.ت` : "بدون حد أدنى"}
                       </TableCell>
 
                       {/* Expiration */}
-                      <TableCell className="text-xs text-gray-600">
+                      <TableCell className="text-xs text-text-secondary">
                         {coupon.expiresAt ? (
                           <div className="flex items-center gap-1">
-                            <Calendar className="w-3.5 h-3.5 text-gray-400" />
+                            <Calendar className="w-3.5 h-3.5 text-text-secondary/70" />
                             <span className={isExpired ? "text-red-500 font-bold" : ""}>
                               {new Date(coupon.expiresAt).toLocaleDateString("ar-TN")}
                             </span>
                             {isExpired && (
-                              <span className="px-1.5 py-0.5 rounded text-[10px] bg-red-100 text-red-700 font-bold">
+                              <span className="px-1.5 py-0.5 rounded text-[10px] bg-red-100 dark:bg-red-950/50 text-red-700 dark:text-red-400 font-bold">
                                 منتهي
                               </span>
                             )}
                           </div>
                         ) : (
-                          <span className="text-gray-400">دائم (لا ينتهي)</span>
+                          <span className="text-text-secondary/70">دائم (لا ينتهي)</span>
                         )}
                       </TableCell>
 
                       {/* Courses */}
-                      <TableCell className="text-xs text-gray-600">
+                      <TableCell className="text-xs text-text-secondary">
                         {coupon.courses && coupon.courses.length > 0 ? (
-                          <span className="px-2 py-0.5 rounded-md bg-purple-50 text-purple-700 font-bold text-[11px]">
+                          <span className="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 font-bold text-[11px]">
                             {coupon.courses.length} كورسات محددة
                           </span>
                         ) : (
-                          <span className="text-gray-500">جميع الكورسات</span>
+                          <span className="text-text-secondary">جميع الكورسات</span>
                         )}
                       </TableCell>
 
@@ -400,8 +400,8 @@ export default function AdminCouponsPage() {
                           onClick={() => handleToggleActive(coupon)}
                           className={`px-3 py-1 rounded-full text-xs font-black transition-all ${
                             coupon.active && !isExpired && !isLimitReached
-                              ? "bg-emerald-100 text-emerald-700 hover:bg-emerald-200"
-                              : "bg-gray-100 text-gray-500 hover:bg-gray-200"
+                              ? "bg-emerald-100 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-200"
+                              : "bg-background text-text-secondary hover:bg-border"
                           }`}
                         >
                           {coupon.active && !isExpired && !isLimitReached ? "مفعل" : "معطل"}
@@ -414,7 +414,7 @@ export default function AdminCouponsPage() {
                           variant="ghost"
                           size="icon"
                           onClick={() => handleDelete(coupon.id, coupon.code)}
-                          className="text-red-500 hover:text-red-700 hover:bg-red-50 rounded-xl"
+                          className="text-red-500 hover:text-red-700 dark:text-red-400 hover:bg-red-50 dark:bg-red-950/40 rounded-xl"
                           title="حذف"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -433,17 +433,17 @@ export default function AdminCouponsPage() {
       <Sheet open={isCreateOpen} onOpenChange={setIsCreateOpen}>
         <SheetContent side="right" className="w-full sm:max-w-lg overflow-y-auto" dir="rtl">
           <SheetHeader className="text-right space-y-1 mb-6">
-            <SheetTitle className="text-xl font-black text-gray-900 flex items-center gap-2">
+            <SheetTitle className="text-xl font-black text-text-primary flex items-center gap-2">
               <Plus className="w-5 h-5 text-[#8b3d6f]" />
               <span>إنشاء كود خصم جديد</span>
             </SheetTitle>
-            <SheetDescription className="text-xs text-gray-500">
+            <SheetDescription className="text-xs text-text-secondary">
               أدخل تفاصيل الكوبون ونسبة أو قيمة الخصم وشروط التطبيق.
             </SheetDescription>
           </SheetHeader>
 
           {formError && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center gap-2 text-xs text-red-600 font-bold">
+            <div className="mb-4 p-3 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 rounded-xl flex items-center gap-2 text-xs text-red-600 dark:text-red-400 font-bold">
               <AlertCircle className="w-4 h-4 shrink-0" />
               <span>{formError}</span>
             </div>
@@ -452,7 +452,7 @@ export default function AdminCouponsPage() {
           <form onSubmit={handleSubmit} className="space-y-4 text-right">
             {/* Code */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label className="block text-xs font-bold text-text-primary mb-1">
                 رمز الكود (Promo Code) *
               </label>
               <Input
@@ -467,7 +467,7 @@ export default function AdminCouponsPage() {
 
             {/* Description */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1">
+              <label className="block text-xs font-bold text-text-primary mb-1">
                 الوصف / ملاحظة داخلية
               </label>
               <Input
@@ -481,11 +481,11 @@ export default function AdminCouponsPage() {
             {/* Discount Type & Value */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">نوع الخصم</label>
+                <label className="block text-xs font-bold text-text-primary mb-1">نوع الخصم</label>
                 <select
                   value={discountType}
                   onChange={(e) => setDiscountType(e.target.value as "percentage" | "fixed")}
-                  className="w-full px-3 py-2 text-sm rounded-md border border-gray-300 bg-white focus:outline-none focus:ring-2 focus:ring-[#8b3d6f]"
+                  className="w-full px-3 py-2 text-sm rounded-md border border-border bg-surface focus:outline-none focus:ring-2 focus:ring-[#8b3d6f]"
                 >
                   <option value="percentage">نسبة مئوية (%)</option>
                   <option value="fixed">مبلغ ثابت (DT)</option>
@@ -493,7 +493,7 @@ export default function AdminCouponsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label className="block text-xs font-bold text-text-primary mb-1">
                   قيمة الخصم {discountType === "percentage" ? "(%)" : "(د.ت)"} *
                 </label>
                 <Input
@@ -511,7 +511,7 @@ export default function AdminCouponsPage() {
             {/* Min order & Max discount */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label className="block text-xs font-bold text-text-primary mb-1">
                   الحد الأدنى للطلب (د.ت)
                 </label>
                 <Input
@@ -524,7 +524,7 @@ export default function AdminCouponsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label className="block text-xs font-bold text-text-primary mb-1">
                   أقصى خصم بالدينار (اختياري)
                 </label>
                 <Input
@@ -543,7 +543,7 @@ export default function AdminCouponsPage() {
             {/* Usage limit & Expiry */}
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label className="block text-xs font-bold text-text-primary mb-1">
                   الحد الأقصى لمرات الاستخدام
                 </label>
                 <Input
@@ -556,7 +556,7 @@ export default function AdminCouponsPage() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-gray-700 mb-1">
+                <label className="block text-xs font-bold text-text-primary mb-1">
                   تاريخ انتهاء الصلاحية
                 </label>
                 <Input
@@ -569,19 +569,19 @@ export default function AdminCouponsPage() {
 
             {/* Specific Courses Restriction */}
             <div>
-              <label className="block text-xs font-bold text-gray-700 mb-1 flex items-center justify-between">
+              <label className="block text-xs font-bold text-text-primary mb-1 flex items-center justify-between">
                 <span>تحديد كورسات معينة (اختياري)</span>
-                <span className="text-[10px] text-gray-400 font-normal">
+                <span className="text-[10px] text-text-secondary/70 font-normal">
                   {selectedCourses.length === 0
                     ? "يطبق على جميع الكورسات"
                     : `${selectedCourses.length} كورس محدد`}
                 </span>
               </label>
-              <div className="max-h-40 overflow-y-auto p-2 border border-gray-200 rounded-xl space-y-1.5 bg-gray-50/50">
+              <div className="max-h-40 overflow-y-auto p-2 border border-border rounded-xl space-y-1.5 bg-background/50">
                 {courses.map((course) => (
                   <label
                     key={course.id}
-                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white text-xs cursor-pointer transition-colors"
+                    className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-surface text-xs cursor-pointer transition-colors"
                   >
                     <input
                       type="checkbox"
@@ -589,8 +589,8 @@ export default function AdminCouponsPage() {
                       onChange={() => handleToggleCourse(course.id)}
                       className="rounded text-[#8b3d6f] focus:ring-[#8b3d6f]"
                     />
-                    <BookOpen className="w-3.5 h-3.5 text-gray-400 shrink-0" />
-                    <span className="truncate text-gray-800 font-medium">{course.name}</span>
+                    <BookOpen className="w-3.5 h-3.5 text-text-secondary/70 shrink-0" />
+                    <span className="truncate text-text-primary font-medium">{course.name}</span>
                   </label>
                 ))}
               </div>

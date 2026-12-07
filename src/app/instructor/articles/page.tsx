@@ -116,13 +116,13 @@ export default function InstructorArticlesPage() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto text-left" dir="ltr">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-gray-200 pb-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-border pb-5">
         <div>
           <h1 className="text-3xl font-extrabold text-[#0d7377] flex items-center gap-3">
             <Newspaper className="w-8 h-8 text-[#0d7377]" />
             <span>My Articles</span>
           </h1>
-          <p className="text-gray-500 font-medium mt-1">
+          <p className="text-text-secondary font-medium mt-1">
             Write, publish and manage educational articles and posts for your students.
           </p>
         </div>
@@ -136,19 +136,19 @@ export default function InstructorArticlesPage() {
       </div>
 
       {error && (
-        <div className="p-4 bg-red-50 border border-red-200 text-red-600 rounded-lg text-sm font-bold flex items-center gap-2">
+        <div className="p-4 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 text-red-600 dark:text-red-400 rounded-lg text-sm font-bold flex items-center gap-2">
           <div className="w-2 h-2 bg-red-600 rounded-full animate-pulse" />
           Error: {error}
         </div>
       )}
 
-      <div className="bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden min-h-[400px]">
-        <div className="p-4 border-b border-gray-100 flex items-center gap-4">
+      <div className="bg-surface rounded-xl shadow-xs border border-border overflow-hidden min-h-[400px]">
+        <div className="p-4 border-b border-border flex items-center gap-4">
           <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-secondary/70" />
             <Input
               placeholder="Search by title..."
-              className="pl-10 bg-gray-50 border-gray-200 focus:bg-white transition-all text-xs"
+              className="pl-10 bg-background border-border focus:bg-surface transition-all text-xs"
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -157,30 +157,30 @@ export default function InstructorArticlesPage() {
         </div>
 
         <Table>
-          <TableHeader className="bg-gray-50/70">
+          <TableHeader className="bg-background/70">
             <TableRow>
-              <TableHead className="font-bold text-xs text-[#2c1a4d]">Article</TableHead>
-              <TableHead className="font-bold text-xs text-[#2c1a4d]">Category</TableHead>
-              <TableHead className="font-bold text-xs text-[#2c1a4d]">Status</TableHead>
-              <TableHead className="font-bold text-xs text-[#2c1a4d]">Created At</TableHead>
-              <TableHead className="font-bold text-xs text-[#2c1a4d] text-right">Action</TableHead>
+              <TableHead className="font-bold text-xs text-text-primary">Article</TableHead>
+              <TableHead className="font-bold text-xs text-text-primary">Category</TableHead>
+              <TableHead className="font-bold text-xs text-text-primary">Status</TableHead>
+              <TableHead className="font-bold text-xs text-text-primary">Created At</TableHead>
+              <TableHead className="font-bold text-xs text-text-primary text-right">Action</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {!isLoading && filteredArticles.map((article) => (
-              <TableRow key={article.id} className="hover:bg-gray-50/80 transition-colors border-b border-gray-50">
+              <TableRow key={article.id} className="hover:bg-background/80 transition-colors border-b border-border">
                 <TableCell>
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-lg border border-gray-100 bg-gray-50 overflow-hidden shrink-0 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-lg border border-border bg-background overflow-hidden shrink-0 flex items-center justify-center">
                       {article.image_url ? (
                         <img src={article.image_url} alt="" className="w-full h-full object-cover" />
                       ) : (
-                        <Newspaper className="w-5 h-5 text-gray-300" />
+                        <Newspaper className="w-5 h-5 text-text-secondary/70" />
                       )}
                     </div>
                     <div className="flex flex-col max-w-[300px] md:max-w-[400px]">
-                      <span className="font-bold text-gray-900 text-sm truncate">{article.title}</span>
-                      <span className="text-[11px] text-gray-400 line-clamp-1">{article.excerpt || "No summary provided"}</span>
+                      <span className="font-bold text-text-primary text-sm truncate">{article.title}</span>
+                      <span className="text-[11px] text-text-secondary/70 line-clamp-1">{article.excerpt || "No summary provided"}</span>
                     </div>
                   </div>
                 </TableCell>
@@ -197,42 +197,42 @@ export default function InstructorArticlesPage() {
                       {article.category_name || article.category?.name}
                     </span>
                   ) : (
-                    <span className="text-xs text-gray-400 font-medium">—</span>
+                    <span className="text-xs text-text-secondary/70 font-medium">—</span>
                   )}
                 </TableCell>
                 <TableCell>
                   <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${article.status === 'published'
-                      ? 'bg-green-50 text-green-600 border border-green-100'
-                      : 'bg-orange-50 text-orange-600 border border-orange-100'
+                      ? 'bg-green-50 dark:bg-green-950/40 text-green-600 dark:text-green-400 border border-green-100 dark:border-green-900/60'
+                      : 'bg-orange-50 dark:bg-orange-950/40 text-orange-600 dark:text-orange-400 border border-orange-100 dark:border-orange-900/60'
                     }`}>
                     {article.status}
                   </span>
                 </TableCell>
-                <TableCell className="text-gray-500 font-medium text-xs">
+                <TableCell className="text-text-secondary font-medium text-xs">
                   {article.created_at ? new Date(article.created_at).toLocaleDateString() : 'N/A'}
                 </TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
                     <DropdownMenuTrigger>
-                      <Button variant="ghost" className="h-9 w-9 p-0 hover:bg-gray-100 text-gray-400 cursor-pointer">
+                      <Button variant="ghost" className="h-9 w-9 p-0 hover:bg-background text-text-secondary/70 cursor-pointer">
                         <MoreHorizontal className="h-5 w-5" />
                       </Button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-56 font-bold shadow-xl border-gray-100 p-2">
+                    <DropdownMenuContent align="end" className="w-56 font-bold shadow-xl border-border p-2">
                       <DropdownMenuGroup>
-                        <DropdownMenuLabel className="text-gray-400 uppercase text-[10px] py-2 px-3 tracking-widest">Article Actions</DropdownMenuLabel>
+                        <DropdownMenuLabel className="text-text-secondary/70 uppercase text-[10px] py-2 px-3 tracking-widest">Article Actions</DropdownMenuLabel>
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           onClick={() => handleEdit(article)}
-                          className="gap-3 py-2.5 px-3 hover:bg-gray-50 transition-colors cursor-pointer rounded-md"
+                          className="gap-3 py-2.5 px-3 hover:bg-background transition-colors cursor-pointer rounded-md"
                         >
-                          <Edit className="w-4 h-4 text-blue-600" />
+                          <Edit className="w-4 h-4 text-blue-600 dark:text-blue-400" />
                           <span>Edit Article</span>
                         </DropdownMenuItem>
 
                         <Link href={`/articles/${article.url || article.id}`} target="_blank">
-                          <DropdownMenuItem className="gap-3 py-2.5 px-3 hover:bg-gray-50 transition-colors cursor-pointer rounded-md">
-                            <ExternalLink className="w-4 h-4 text-purple-600" />
+                          <DropdownMenuItem className="gap-3 py-2.5 px-3 hover:bg-background transition-colors cursor-pointer rounded-md">
+                            <ExternalLink className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                             <span>View Live</span>
                           </DropdownMenuItem>
                         </Link>
@@ -240,7 +240,7 @@ export default function InstructorArticlesPage() {
                         <DropdownMenuSeparator />
                         <DropdownMenuItem
                           onClick={() => handleDelete(article.id)}
-                          className="gap-3 py-2.5 px-3 hover:bg-red-50 text-red-600 focus:text-red-700 transition-colors cursor-pointer rounded-md mt-1"
+                          className="gap-3 py-2.5 px-3 hover:bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 focus:text-red-700 dark:text-red-400 transition-colors cursor-pointer rounded-md mt-1"
                         >
                           <Trash2 className="w-4 h-4" />
                           <span>Delete Permanent</span>
@@ -256,9 +256,9 @@ export default function InstructorArticlesPage() {
 
         {!isLoading && filteredArticles.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
-            <Newspaper className="w-12 h-12 text-gray-300 mb-4 opacity-40" />
-            <p className="text-gray-500 font-bold text-base">No articles found</p>
-            <p className="text-gray-400 text-xs mt-1">Start writing your first article to share knowledge with your students</p>
+            <Newspaper className="w-12 h-12 text-text-secondary/70 mb-4 opacity-40" />
+            <p className="text-text-secondary font-bold text-base">No articles found</p>
+            <p className="text-text-secondary/70 text-xs mt-1">Start writing your first article to share knowledge with your students</p>
           </div>
         )}
 
@@ -271,12 +271,12 @@ export default function InstructorArticlesPage() {
       </div>
 
       <Dialog open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-        <DialogContent className="sm:max-w-5xl w-[95vw] max-h-[92vh] flex flex-col p-0 overflow-hidden bg-white shadow-2xl rounded-2xl border-0">
-          <DialogHeader className="p-6 pb-4 border-b border-gray-100 bg-gray-50/50">
+        <DialogContent className="sm:max-w-5xl w-[95vw] max-h-[92vh] flex flex-col p-0 overflow-hidden bg-surface shadow-2xl rounded-2xl border-0">
+          <DialogHeader className="p-6 pb-4 border-b border-border bg-background/50">
             <DialogTitle className="text-2xl font-extrabold text-[#0d7377]">
               {currentArticle ? "Edit Article" : "Write New Article"}
             </DialogTitle>
-            <DialogDescription className="text-gray-500 font-medium text-xs">
+            <DialogDescription className="text-text-secondary font-medium text-xs">
               {currentArticle
                 ? "Update your article content, category, cover image and status."
                 : "Fill in the details below to write and publish a new article for your students."}

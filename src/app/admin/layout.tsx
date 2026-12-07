@@ -7,6 +7,7 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
 import { AdminSidebar } from "@/components/admin/AdminSidebar"
 import { Loader } from "@/components/ui/Loader";
 import { NotificationBell } from "@/components/NotificationBell";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
   const [isHydrated, setIsHydrated] = useState(false);
@@ -38,16 +39,17 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <SidebarProvider defaultOpen={true}>
-      <div className="flex min-h-screen bg-gray-100 flex-1 w-full" dir="ltr">
+      <div className="flex min-h-screen bg-background flex-1 w-full" dir="ltr">
          {/* Admin Sidebar Component on Right */}
          <AdminSidebar />
          
          {/* Main Content Pane */}
-         <main className="flex-1 overflow-auto flex flex-col items-stretch bg-gray-50">
+         <main className="flex-1 overflow-auto flex flex-col items-stretch bg-background">
             {/* Admin Header */}
-            <header className="h-16 w-full flex items-center justify-between px-6 bg-white border-b border-gray-200 shrink-0 sticky top-0 z-10 shadow-sm">
+            <header className="h-16 w-full flex items-center justify-between px-6 bg-surface border-b border-border shrink-0 sticky top-0 z-10 shadow-sm">
                <SidebarTrigger className="text-[#8b3d6f] scale-125" />
                <div className="flex items-center gap-4">
+                 <ThemeToggle />
                  <NotificationBell align="end" />
                </div>
             </header>

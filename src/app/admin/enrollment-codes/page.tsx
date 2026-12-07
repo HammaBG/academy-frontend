@@ -122,9 +122,9 @@ export default function AdminEnrollmentCodesPage() {
   };
 
   const getCodeStatusBadgeClass = (code: IEnrollmentCode) => {
-    if (!code.active) return "bg-gray-100 text-gray-800 border-gray-200";
-    if (code.used) return "bg-red-100 text-red-800 border-red-200";
-    return "bg-green-100 text-green-800 border-green-200";
+    if (!code.active) return "bg-background text-text-primary border-border";
+    if (code.used) return "bg-red-100 dark:bg-red-950/50 text-red-800 dark:text-red-300 border-red-200 dark:border-red-900/60";
+    return "bg-green-100 dark:bg-green-950/50 text-green-800 dark:text-green-300 border-green-200 dark:border-green-900/60";
   };
 
   const getCodeStatusLabel = (code: IEnrollmentCode) => {
@@ -136,10 +136,10 @@ export default function AdminEnrollmentCodesPage() {
   return (
     <div className="space-y-6 text-right dir-rtl" dir="rtl">
       {/* Page Title */}
-      <div className="flex items-center justify-between pb-5 border-b border-gray-200">
+      <div className="flex items-center justify-between pb-5 border-b border-border">
         <div>
-          <h1 className="text-2xl font-black text-gray-900">أكواد التفعيل والاشتراك</h1>
-          <p className="text-sm text-gray-500 mt-1">إنشاء وإدارة أكواد التسجيل المجاني والمسبق للدفع في الكورسات</p>
+          <h1 className="text-2xl font-black text-text-primary">أكواد التفعيل والاشتراك</h1>
+          <p className="text-sm text-text-secondary mt-1">إنشاء وإدارة أكواد التسجيل المجاني والمسبق للدفع في الكورسات</p>
         </div>
         <Button
           onClick={handleOpenCreateSheet}
@@ -151,52 +151,52 @@ export default function AdminEnrollmentCodesPage() {
       </div>
 
       {/* Main Codes Table */}
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-surface rounded-2xl border border-border shadow-sm overflow-hidden">
         {isLoading ? (
           <div className="py-20 flex flex-col items-center justify-center gap-3">
             <Loader2 className="w-10 h-10 text-[#8b3d6f] animate-spin" />
-            <p className="text-sm text-gray-500">جاري تحميل البيانات...</p>
+            <p className="text-sm text-text-secondary">جاري تحميل البيانات...</p>
           </div>
         ) : enrollmentCodes.length === 0 ? (
           <div className="py-20 text-center space-y-3">
-            <Ticket className="w-12 h-12 text-gray-300 mx-auto" />
-            <h3 className="font-bold text-gray-700">لا توجد أكواد تفعيل</h3>
-            <p className="text-xs text-gray-400">انقر فوق زر "إنشاء كود جديد" لبدء إنشاء الأكواد.</p>
+            <Ticket className="w-12 h-12 text-text-secondary/70 mx-auto" />
+            <h3 className="font-bold text-text-primary">لا توجد أكواد تفعيل</h3>
+            <p className="text-xs text-text-secondary/70">انقر فوق زر "إنشاء كود جديد" لبدء إنشاء الأكواد.</p>
           </div>
         ) : (
           <div className="overflow-x-auto">
             <Table>
-              <TableHeader className="bg-gray-50/50">
+              <TableHeader className="bg-background/50">
                 <TableRow>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">الكود</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">الكورسات المرتبطة</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">حد الاستخدام</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">تاريخ الإنشاء</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">مستخدم من قبل</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">الحالة</TableHead>
-                  <TableHead className="text-center font-bold text-gray-700 text-xs w-20">حذف</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">الكود</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">الكورسات المرتبطة</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">حد الاستخدام</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">تاريخ الإنشاء</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">مستخدم من قبل</TableHead>
+                  <TableHead className="text-right font-bold text-text-primary text-xs">الحالة</TableHead>
+                  <TableHead className="text-center font-bold text-text-primary text-xs w-20">حذف</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {enrollmentCodes.map((code) => (
-                  <TableRow key={code.id} className="hover:bg-gray-50/30">
-                    <TableCell className="font-mono font-black text-gray-900 text-sm tracking-wider whitespace-nowrap">
+                  <TableRow key={code.id} className="hover:bg-background/30">
+                    <TableCell className="font-mono font-black text-text-primary text-sm tracking-wider whitespace-nowrap">
                       {code.name}
                     </TableCell>
                     <TableCell className="text-xs">
                       <div className="space-y-1 py-1 max-w-[260px]">
                         {(code.courses || []).map((c: any, index: number) => (
-                          <div key={index} className="flex items-center gap-1.5 text-gray-800">
+                          <div key={index} className="flex items-center gap-1.5 text-text-primary">
                             <BookOpen className="w-3.5 h-3.5 text-[#8b3d6f] shrink-0" />
                             <span className="truncate font-semibold">{c.name || "كورس غير معروف"}</span>
                           </div>
                         ))}
                       </div>
                     </TableCell>
-                    <TableCell className="text-xs font-bold text-gray-700">
+                    <TableCell className="text-xs font-bold text-text-primary">
                       {code.usedBy?.length || 0} / {code.usageLimit}
                     </TableCell>
-                    <TableCell className="text-xs text-gray-500 font-medium whitespace-nowrap">
+                    <TableCell className="text-xs text-text-secondary font-medium whitespace-nowrap">
                       {new Date(code.createdAt).toLocaleDateString("ar-TN", {
                         year: 'numeric',
                         month: 'short',
@@ -207,14 +207,14 @@ export default function AdminEnrollmentCodesPage() {
                       {code.usedBy && code.usedBy.length > 0 ? (
                         <div className="flex flex-col gap-1 max-h-[80px] overflow-y-auto">
                           {code.usedBy.map((usr: any, index: number) => (
-                            <div key={index} className="flex items-center gap-1 text-gray-600">
+                            <div key={index} className="flex items-center gap-1 text-text-secondary">
                               <span className="w-1.5 h-1.5 rounded-full bg-green-500 shrink-0" />
                               <span className="font-bold truncate" title={usr.email}>{usr.name}</span>
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <span className="text-gray-400">لم يستخدم بعد</span>
+                        <span className="text-text-secondary/70">لم يستخدم بعد</span>
                       )}
                     </TableCell>
                     <TableCell>
@@ -227,7 +227,7 @@ export default function AdminEnrollmentCodesPage() {
                         variant="ghost"
                         size="icon"
                         onClick={() => handleDeleteCode(code.id)}
-                        className="h-8 w-8 rounded-lg text-red-500 hover:text-red-700 hover:bg-red-50"
+                        className="h-8 w-8 rounded-lg text-red-500 hover:text-red-700 dark:text-red-400 hover:bg-red-50 dark:bg-red-950/40"
                         title="حذف كود التفعيل"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -244,16 +244,16 @@ export default function AdminEnrollmentCodesPage() {
       {/* Slide-over Sheet for Creating Codes */}
       <Sheet open={isCreateSheetOpen} onOpenChange={setIsCreateSheetOpen}>
         <SheetContent side="right" className="w-full sm:max-w-md text-right dir-rtl p-6 overflow-y-auto">
-          <SheetHeader className="pb-5 border-b border-gray-150 mb-5">
-            <SheetTitle className="text-lg font-black text-gray-900">إنشاء كود تفعيل جديد</SheetTitle>
-            <SheetDescription className="text-xs text-gray-500">
+          <SheetHeader className="pb-5 border-b border-border mb-5">
+            <SheetTitle className="text-lg font-black text-text-primary">إنشاء كود تفعيل جديد</SheetTitle>
+            <SheetDescription className="text-xs text-text-secondary">
               أنشئ كود اشتراك مخصص لربطه بكورس أو عدة كورسات مع تحديد حد أقصى لعدد مرات الاستخدام.
             </SheetDescription>
           </SheetHeader>
 
           {/* Form Banner Error */}
           {errorMsg && (
-            <div className="bg-red-50 border border-red-200 p-3.5 rounded-xl flex items-start gap-2.5 text-xs text-red-700 mb-5">
+            <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900/60 p-3.5 rounded-xl flex items-start gap-2.5 text-xs text-red-700 dark:text-red-400 mb-5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{errorMsg}</span>
             </div>
@@ -261,7 +261,7 @@ export default function AdminEnrollmentCodesPage() {
 
           <form onSubmit={handleCreateSubmit} className="space-y-5">
             <div className="space-y-1.5">
-              <label htmlFor="codeName" className="text-xs font-bold text-gray-500 block">
+              <label htmlFor="codeName" className="text-xs font-bold text-text-secondary block">
                 اسم الكود التفعيلي <span className="text-red-500">*</span>
               </label>
               <Input
@@ -274,7 +274,7 @@ export default function AdminEnrollmentCodesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="usageLimit" className="text-xs font-bold text-gray-500 block">
+              <label htmlFor="usageLimit" className="text-xs font-bold text-text-secondary block">
                 الحد الأقصى لعدد مرات الاستخدام <span className="text-red-500">*</span>
               </label>
               <Input
@@ -288,28 +288,28 @@ export default function AdminEnrollmentCodesPage() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-bold text-gray-500 block">
+              <label className="text-xs font-bold text-text-secondary block">
                 اختر الكورسات المرتبطة بالكود <span className="text-red-500">*</span>
               </label>
               
-              <div className="border border-gray-200 rounded-xl overflow-hidden max-h-[220px] overflow-y-auto bg-gray-50/50 p-2 space-y-1.5">
+              <div className="border border-border rounded-xl overflow-hidden max-h-[220px] overflow-y-auto bg-background/50 p-2 space-y-1.5">
                 {courses.length === 0 ? (
-                  <p className="text-xs text-gray-400 p-3 text-center">لا توجد كورسات متاحة حالياً.</p>
+                  <p className="text-xs text-text-secondary/70 p-3 text-center">لا توجد كورسات متاحة حالياً.</p>
                 ) : (
                   courses.map((course) => (
                     <label
                       key={course.id}
-                      className="flex items-center gap-3 p-2 bg-white rounded-lg border border-gray-100 hover:border-purple-200 cursor-pointer transition-all"
+                      className="flex items-center gap-3 p-2 bg-surface rounded-lg border border-border hover:border-purple-200 dark:border-purple-900/60 cursor-pointer transition-all"
                     >
                       <input
                         type="checkbox"
                         checked={selectedCourses.includes(course.id)}
                         onChange={() => handleCheckboxChange(course.id)}
-                        className="rounded border-gray-300 text-[#8b3d6f] focus:ring-[#8b3d6f] h-4 w-4"
+                        className="rounded border-border text-[#8b3d6f] focus:ring-[#8b3d6f] h-4 w-4"
                       />
                       <div className="flex-1 min-w-0 text-right">
-                        <p className="text-xs font-bold text-gray-800 truncate">{course.name}</p>
-                        <p className="text-[10px] text-gray-400">{course.price} DT</p>
+                        <p className="text-xs font-bold text-text-primary truncate">{course.name}</p>
+                        <p className="text-[10px] text-text-secondary/70">{course.price} DT</p>
                       </div>
                     </label>
                   ))
