@@ -2,7 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useAuthStore } from "@/store/auth";
-import { useFormStore, IForm } from "@/store/form";
+import {
+  useFormStore,
+  IForm,
+  ContactStatus,
+  ContactReason,
+  DeliveryStatus,
+  DeliveryFailureReason,
+} from "@/store/form";
 import {
   Table,
   TableBody,
@@ -26,38 +33,108 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { 
-  ClipboardList, 
-  Search, 
-  Trash2, 
-  MoreHorizontal, 
-  MessageSquare, 
-  CheckCircle, 
-  TrendingUp, 
-  Clock, 
-  DollarSign,
-  AlertTriangle,
+import {
+  ClipboardList,
+  Search,
+  Trash2,
+  MoreHorizontal,
+  MessageSquare,
+  CheckCircle,
+  TrendingUp,
+  Clock,
   Send,
   Loader2
 } from "lucide-react";
 
+const CONTACT_LABELS: Record<ContactStatus, string> = {
+  pending: "قيد الانتظار",
+  contacted: "تم الاتصال",
+  confirmed: "مؤكد",
+  callback: "إعادة اتصال",
+  "not-available": "غير متاح",
+  "not-interested": "غير مهتم",
+};
+
+const CONTACT_REASON_LABELS: Record<ContactReason, string> = {
+  price: "السعر",
+  "chose-other-course": "اختار كورس آخر",
+  "no-longer-needed": "لم يعد بحاجته",
+  other: "أخرى",
+  "no-answer": "لا يرد",
+  "wrong-number": "رقم خاطئ",
+  unreachable: "غير قابل للوصول",
+};
+
+// Reasons offered for each negative contact outcome.
+const CONTACT_REASON_OPTIONS: Partial<Record<ContactStatus, ContactReason[]>> = {
+  "not-interested": ["price", "chose-other-course", "no-longer-needed", "other"],
+  "not-available": ["no-answer", "wrong-number", "unreachable"],
+};
+
+const DELIVERY_LABELS: Record<DeliveryStatus, string> = {
+  "not-started": "لم يبدأ التوصيل",
+  preparing: "قيد التجهيز",
+  shipped: "تم الشحن",
+  delivered: "تم التسليم",
+  "delivery-failed": "فشل التوصيل",
+  returned: "مرتجع",
+  cancelled: "ملغي",
+};
+
+const DELIVERY_FAILURE_LABELS: Record<DeliveryFailureReason, string> = {
+  "wrong-address": "عنوان خاطئ",
+  unreachable: "غير قابل للوصول",
+  refused: "رفض الاستلام",
+  other: "أخرى",
+};
+
+const CONTACT_ORDER: ContactStatus[] = ["pending", "contacted", "confirmed", "callback", "not-interested", "not-available"];
+const DELIVERY_ORDER: DeliveryStatus[] = ["not-started", "preparing", "shipped", "delivered", "delivery-failed", "returned", "cancelled"];
+
+const contactBadgeClass = (status: ContactStatus) => {
+  switch (status) {
+    case "confirmed": return "bg-green-100 text-green-800 border-green-200";
+    case "pending": return "bg-yellow-100 text-yellow-800 border-yellow-200";
+    case "contacted": return "bg-blue-100 text-blue-800 border-blue-200";
+    case "callback": return "bg-purple-100 text-purple-800 border-purple-200";
+    case "not-interested":
+    case "not-available":
+      return "bg-red-100 text-red-800 border-red-200";
+    default: return "bg-gray-100 text-gray-800 border-gray-200";
+  }
+};
+
+const deliveryBadgeClass = (status: DeliveryStatus) => {
+  switch (status) {
+    case "delivered": return "bg-teal-100 text-teal-800 border-teal-200";
+    case "shipped": return "bg-blue-100 text-blue-800 border-blue-200";
+    case "preparing": return "bg-yellow-100 text-yellow-800 border-yellow-200";
+    case "delivery-failed":
+    case "returned":
+    case "cancelled":
+      return "bg-red-100 text-red-800 border-red-200";
+    default: return "bg-gray-100 text-gray-500 border-gray-200";
+  }
+};
+
 export default function AdminFormsPage() {
   const { token } = useAuthStore();
-  const { 
-    forms, 
-    stats, 
-    isLoading, 
-    fetchForms, 
-    fetchStats, 
-    updateFormStatus, 
-    deleteForm, 
-    addNote, 
-    deleteNote 
+  const {
+    forms,
+    stats,
+    isLoading,
+    fetchForms,
+    fetchStats,
+    updateFormStatus,
+    deleteForm,
+    addNote,
+    deleteNote
   } = useFormStore();
 
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedStatus, setSelectedStatus] = useState<string>("all");
-  
+  const [selectedContact, setSelectedContact] = useState<string>("all");
+  const [selectedDelivery, setSelectedDelivery] = useState<string>("all");
+
   // Sheet states for notes
   const [isNotesSheetOpen, setIsNotesSheetOpen] = useState(false);
   const [selectedForm, setSelectedForm] = useState<IForm | null>(null);
@@ -71,13 +148,13 @@ export default function AdminFormsPage() {
     }
   }, [token, fetchForms, fetchStats]);
 
-  const handleStatusChange = async (id: string, newStatus: any) => {
+  const handleUpdate = async (id: string, patch: Partial<IForm>) => {
     if (token) {
       try {
-        await updateFormStatus(id, { status: newStatus }, token);
-        fetchStats(token); // Update cards stats
+        await updateFormStatus(id, patch, token);
+        fetchStats(token);
       } catch (err) {
-        console.error("Failed to update status", err);
+        console.error("Failed to update form", err);
       }
     }
   };
@@ -136,50 +213,21 @@ export default function AdminFormsPage() {
 
   // Filter forms
   const filteredForms = forms.filter(form => {
-    const matchesSearch = 
+    const matchesSearch =
       form.fullName.toLowerCase().includes(searchTerm.toLowerCase()) ||
       form.phoneNumber.includes(searchTerm) ||
       form.courseName.toLowerCase().includes(searchTerm.toLowerCase());
-    
-    const matchesStatus = selectedStatus === "all" || form.status === selectedStatus;
-    
-    return matchesSearch && matchesStatus;
+
+    const matchesContact = selectedContact === "all" || form.contactStatus === selectedContact;
+    const matchesDelivery = selectedDelivery === "all" || form.deliveryStatus === selectedDelivery;
+
+    return matchesSearch && matchesContact && matchesDelivery;
   });
 
-  const getStatusBadgeClass = (status: string) => {
-    switch (status) {
-      case "completed":
-        return "bg-green-100 text-green-800 border-green-200";
-      case "delivered":
-        return "bg-teal-100 text-teal-800 border-teal-200";
-      case "pending":
-        return "bg-yellow-100 text-yellow-800 border-yellow-200";
-      case "contacted":
-        return "bg-blue-100 text-blue-800 border-blue-200";
-      case "callback":
-        return "bg-purple-100 text-purple-800 border-purple-200";
-      case "not-interested":
-      case "not-delivered":
-      case "not-available":
-        return "bg-red-100 text-red-800 border-red-200";
-      default:
-        return "bg-gray-100 text-gray-800 border-gray-200";
-    }
-  };
-
-  const getStatusLabel = (status: string) => {
-    switch (status) {
-      case "pending": return "قيد الانتظار";
-      case "contacted": return "تم الاتصال";
-      case "completed": return "مكتمل";
-      case "not-interested": return "غير مهتم";
-      case "not-available": return "غير متاح";
-      case "callback": return "إعادة اتصال";
-      case "delivered": return "تم التسليم";
-      case "not-delivered": return "لم يتم التسليم";
-      default: return status;
-    }
-  };
+  const contactTabs: { id: string; label: string }[] = [
+    { id: "all", label: "الكل" },
+    ...CONTACT_ORDER.map((s) => ({ id: s, label: CONTACT_LABELS[s] })),
+  ];
 
   return (
     <div className="space-y-6 text-right dir-rtl" dir="rtl">
@@ -209,7 +257,7 @@ export default function AdminFormsPage() {
         <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
           <div className="space-y-1">
             <p className="text-xs text-gray-400 font-bold">قيد الانتظار</p>
-            <h3 className="text-xl font-black text-yellow-600">{stats?.pending || 0}</h3>
+            <h3 className="text-xl font-black text-yellow-600">{stats?.contact?.pending || 0}</h3>
           </div>
           <div className="p-3 bg-yellow-50 text-yellow-600 rounded-xl">
             <Clock className="w-5 h-5" />
@@ -218,8 +266,8 @@ export default function AdminFormsPage() {
 
         <div className="bg-white p-5 rounded-2xl border border-gray-200 shadow-sm flex items-center justify-between">
           <div className="space-y-1">
-            <p className="text-xs text-gray-400 font-bold">مكتملة ومسلمة</p>
-            <h3 className="text-xl font-black text-green-600">{(stats?.completed || 0) + (stats?.delivered || 0)}</h3>
+            <p className="text-xs text-gray-400 font-bold">تم التسليم</p>
+            <h3 className="text-xl font-black text-green-600">{stats?.delivery?.delivered || 0}</h3>
           </div>
           <div className="p-3 bg-green-50 text-green-600 rounded-xl">
             <CheckCircle className="w-5 h-5" />
@@ -238,34 +286,39 @@ export default function AdminFormsPage() {
       </div>
 
       {/* Filters and Search */}
-      <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
-        <div className="relative w-full md:w-80">
-          <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-          <Input
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="بحث بالاسم، الهاتف أو الكورس..."
-            className="pr-10 text-right bg-gray-50 border-gray-200 focus:bg-white focus:border-[#8b3d6f]"
-          />
+      <div className="bg-white p-4 rounded-2xl border border-gray-200 shadow-sm space-y-4">
+        <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div className="relative w-full md:w-80">
+            <Search className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+            <Input
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="بحث بالاسم، الهاتف أو الكورس..."
+              className="pr-10 text-right bg-gray-50 border-gray-200 focus:bg-white focus:border-[#8b3d6f]"
+            />
+          </div>
+
+          <select
+            value={selectedDelivery}
+            onChange={(e) => setSelectedDelivery(e.target.value)}
+            className="w-full md:w-56 h-9 rounded-xl border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 focus:border-[#8b3d6f] outline-none"
+          >
+            <option value="all">حالة التوصيل: الكل</option>
+            {DELIVERY_ORDER.map((s) => (
+              <option key={s} value={s}>{DELIVERY_LABELS[s]}</option>
+            ))}
+          </select>
         </div>
 
-        <div className="flex gap-2 w-full md:w-auto overflow-x-auto pb-1 md:pb-0">
-          {[
-            { id: "all", label: "الكل" },
-            { id: "pending", label: "قيد الانتظار" },
-            { id: "contacted", label: "تم الاتصال" },
-            { id: "completed", label: "مكتمل" },
-            { id: "delivered", label: "تم التسليم" },
-            { id: "callback", label: "إعادة اتصال" },
-            { id: "not-interested", label: "غير مهتم" },
-          ].map(tab => (
+        <div className="flex gap-2 overflow-x-auto pb-1">
+          {contactTabs.map(tab => (
             <Button
               key={tab.id}
-              variant={selectedStatus === tab.id ? "default" : "outline"}
-              onClick={() => setSelectedStatus(tab.id)}
+              variant={selectedContact === tab.id ? "default" : "outline"}
+              onClick={() => setSelectedContact(tab.id)}
               className={`text-xs font-bold rounded-xl shrink-0 ${
-                selectedStatus === tab.id 
-                  ? "bg-[#8b3d6f] hover:bg-[#8b3d6f]/90 text-white" 
+                selectedContact === tab.id
+                  ? "bg-[#8b3d6f] hover:bg-[#8b3d6f]/90 text-white"
                   : "border-gray-200 text-gray-600 hover:bg-gray-50"
               }`}
             >
@@ -299,7 +352,8 @@ export default function AdminFormsPage() {
                   <TableHead className="text-right font-bold text-gray-700 text-xs">العنوان</TableHead>
                   <TableHead className="text-right font-bold text-gray-700 text-xs">الكورس المطلوب</TableHead>
                   <TableHead className="text-right font-bold text-gray-700 text-xs">السعر</TableHead>
-                  <TableHead className="text-right font-bold text-gray-700 text-xs">الحالة</TableHead>
+                  <TableHead className="text-right font-bold text-gray-700 text-xs">حالة الاتصال</TableHead>
+                  <TableHead className="text-right font-bold text-gray-700 text-xs">حالة التوصيل</TableHead>
                   <TableHead className="text-center font-bold text-gray-700 text-xs w-28">إجراءات</TableHead>
                 </TableRow>
               </TableHeader>
@@ -319,9 +373,28 @@ export default function AdminFormsPage() {
                     <TableCell className="font-bold text-gray-800 text-xs truncate max-w-[150px]" title={form.courseName}>{form.courseName}</TableCell>
                     <TableCell className="text-xs font-mono font-bold text-brand-primary whitespace-nowrap">{form.coursePrice} DT</TableCell>
                     <TableCell>
-                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClass(form.status)}`}>
-                        {getStatusLabel(form.status)}
-                      </span>
+                      <div className="flex flex-col gap-1 items-start">
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${contactBadgeClass(form.contactStatus)}`}>
+                          {CONTACT_LABELS[form.contactStatus] ?? form.contactStatus}
+                        </span>
+                        {form.contactReason && (
+                          <span className="text-[10px] text-gray-500">
+                            {CONTACT_REASON_LABELS[form.contactReason]}
+                          </span>
+                        )}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <div className="flex flex-col gap-1 items-start">
+                        <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${deliveryBadgeClass(form.deliveryStatus)}`}>
+                          {DELIVERY_LABELS[form.deliveryStatus] ?? form.deliveryStatus}
+                        </span>
+                        {form.deliveryFailureReason && (
+                          <span className="text-[10px] text-gray-500">
+                            {DELIVERY_FAILURE_LABELS[form.deliveryFailureReason]}
+                          </span>
+                        )}
+                      </div>
                     </TableCell>
                     <TableCell>
                       <div className="flex items-center justify-center gap-1.5">
@@ -350,27 +423,65 @@ export default function AdminFormsPage() {
                               </Button>
                             }
                           />
-                          <DropdownMenuContent align="end" className="text-right">
-                            {[
-                              { status: 'pending', label: 'قيد الانتظار' },
-                              { status: 'contacted', label: 'تم الاتصال' },
-                              { status: 'callback', label: 'إعادة اتصال' },
-                              { status: 'completed', label: 'مكتمل' },
-                              { status: 'delivered', label: 'تم التسليم' },
-                              { status: 'not-delivered', label: 'لم يتم التسليم' },
-                              { status: 'not-interested', label: 'غير مهتم' },
-                              { status: 'not-available', label: 'غير متاح' },
-                            ].map((opt) => (
-                              <DropdownMenuItem
-                                key={opt.status}
-                                onClick={() => handleStatusChange(form.id, opt.status)}
-                                className={`text-xs font-bold cursor-pointer justify-end ${
-                                  form.status === opt.status ? "text-[#8b3d6f] bg-purple-50/50" : "text-gray-700"
-                                }`}
-                              >
-                                {opt.label}
-                              </DropdownMenuItem>
-                            ))}
+                          <DropdownMenuContent align="end" className="text-right max-h-96 overflow-y-auto">
+                            <div className="px-2 py-1 text-[10px] font-bold text-gray-400">حالة الاتصال</div>
+                            {CONTACT_ORDER.flatMap((s) => {
+                              const reasons = CONTACT_REASON_OPTIONS[s];
+                              if (!reasons) {
+                                return [
+                                  <DropdownMenuItem
+                                    key={s}
+                                    onClick={() => handleUpdate(form.id, { contactStatus: s, contactReason: null })}
+                                    className={`text-xs font-bold cursor-pointer justify-end ${
+                                      form.contactStatus === s ? "text-[#8b3d6f] bg-purple-50/50" : "text-gray-700"
+                                    }`}
+                                  >
+                                    {CONTACT_LABELS[s]}
+                                  </DropdownMenuItem>
+                                ];
+                              }
+                              return reasons.map((r) => (
+                                <DropdownMenuItem
+                                  key={`${s}-${r}`}
+                                  onClick={() => handleUpdate(form.id, { contactStatus: s, contactReason: r })}
+                                  className={`text-xs font-bold cursor-pointer justify-end ${
+                                    form.contactStatus === s && form.contactReason === r ? "text-[#8b3d6f] bg-purple-50/50" : "text-gray-700"
+                                  }`}
+                                >
+                                  {`${CONTACT_LABELS[s]}: ${CONTACT_REASON_LABELS[r]}`}
+                                </DropdownMenuItem>
+                              ));
+                            })}
+
+                            <div className="h-px bg-gray-100 my-1" />
+                            <div className="px-2 py-1 text-[10px] font-bold text-gray-400">حالة التوصيل</div>
+                            {DELIVERY_ORDER.flatMap((s) => {
+                              if (s !== "delivery-failed") {
+                                return [
+                                  <DropdownMenuItem
+                                    key={s}
+                                    onClick={() => handleUpdate(form.id, { deliveryStatus: s, deliveryFailureReason: null })}
+                                    className={`text-xs font-bold cursor-pointer justify-end ${
+                                      form.deliveryStatus === s ? "text-[#8b3d6f] bg-purple-50/50" : "text-gray-700"
+                                    }`}
+                                  >
+                                    {DELIVERY_LABELS[s]}
+                                  </DropdownMenuItem>
+                                ];
+                              }
+                              return (Object.keys(DELIVERY_FAILURE_LABELS) as DeliveryFailureReason[]).map((r) => (
+                                <DropdownMenuItem
+                                  key={`${s}-${r}`}
+                                  onClick={() => handleUpdate(form.id, { deliveryStatus: s, deliveryFailureReason: r })}
+                                  className={`text-xs font-bold cursor-pointer justify-end ${
+                                    form.deliveryStatus === s && form.deliveryFailureReason === r ? "text-[#8b3d6f] bg-purple-50/50" : "text-gray-700"
+                                  }`}
+                                >
+                                  {`${DELIVERY_LABELS[s]}: ${DELIVERY_FAILURE_LABELS[r]}`}
+                                </DropdownMenuItem>
+                              ));
+                            })}
+
                             <div className="h-px bg-gray-100 my-1" />
                             <DropdownMenuItem
                               onClick={() => handleDeleteForm(form.id)}
@@ -406,7 +517,7 @@ export default function AdminFormsPage() {
           {/* Notes History */}
           <div className="space-y-4 mb-8">
             <h4 className="text-xs font-bold text-gray-400 uppercase tracking-wider">سجل الملاحظات</h4>
-            
+
             {!selectedForm?.notes || selectedForm.notes.length === 0 ? (
               <div className="bg-gray-50 p-6 rounded-2xl text-center border border-gray-100 text-gray-400 text-xs space-y-1">
                 <MessageSquare className="w-6 h-6 mx-auto opacity-30 mb-1" />

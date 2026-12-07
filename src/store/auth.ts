@@ -15,6 +15,15 @@ export interface User {
   title?: string;
   bio?: string;
   linkedin_url?: string;
+  commission_percent?: number;
+  courses?: string[];
+  createdAt?: string;
+  user_metadata?: {
+    first_name?: string;
+    last_name?: string;
+    role?: 'user' | 'instructor' | 'admin';
+    avatar_url?: string;
+  };
 }
 
 interface AuthData {

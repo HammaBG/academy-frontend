@@ -1,6 +1,7 @@
 "use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Users, BookOpen, CreditCard, Newspaper } from "lucide-react";
 import { useAuthStore } from "@/store/auth";
 import { useArticleStore } from "@/store/article";
@@ -33,16 +34,13 @@ export default function AdminDashboardPage() {
   const activeCourses = courses.filter((course) => course.status).length;
   const recentUsers = [...users]
     .filter((student) => {
-      const role = student.role || (student as { user_metadata?: { role?: string } }).user_metadata?.role;
+      const role = student.role || student.user_metadata?.role;
       return role === "user";
     })
     .sort((a, b) => {
-      const firstDate = (a as typeof a & { created_at?: string; createdAt?: string }).created_at ||
-        (a as typeof a & { created_at?: string; createdAt?: string }).createdAt;
-      const secondDate = (b as typeof b & { created_at?: string; createdAt?: string }).created_at ||
-        (b as typeof b & { created_at?: string; createdAt?: string }).createdAt;
-      if (!firstDate || !secondDate) return 0;
-      return new Date(secondDate).getTime() - new Date(firstDate).getTime();
+      const firstTime = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+      const secondTime = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+      return secondTime - firstTime;
     })
     .slice(0, 3);
   const recentForms = [...forms]
@@ -116,16 +114,29 @@ export default function AdminDashboardPage() {
             </CardHeader>
             <CardContent>
                {recentUsers.length > 0 ? recentUsers.map((student) => {
-                 const name = `${student.first_name || ""} ${student.last_name || ""}`.trim() || student.email;
+                 const firstName = student.first_name || student.user_metadata?.first_name || "";
+                 const lastName = student.last_name || student.user_metadata?.last_name || "";
+                 const name = `${firstName} ${lastName}`.trim() || student.email;
                  return (
                    <div key={student.id} className="flex items-center justify-between py-3 border-b border-gray-100 last:border-0">
-                     <div className="flex items-center gap-3">
-                       <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center font-bold text-[#8b3d6f]">
-                         {name.charAt(0).toUpperCase()}
-                       </div>
-                       <div>
-                         <p className="text-sm font-bold text-[#2c1a4d]">{name}</p>
-                         <p className="text-xs text-gray-500">Student account</p>
+                     <div className="flex items-center gap-3 min-w-0">
+                       <Avatar className="h-10 w-10 shrink-0 border border-gray-200 shadow-sm overflow-hidden">
+                         {(student.avatar_url || student.user_metadata?.avatar_url) ? (
+                           <img
+                             src={student.avatar_url || student.user_metadata?.avatar_url}
+                             alt={firstName}
+                             className="w-full h-full object-cover"
+                           />
+                         ) : (
+                           <AvatarFallback className="bg-[#8b3d6f] text-white font-bold text-xs uppercase">
+                             {firstName ? firstName[0] : ""}
+                             {lastName ? lastName[0] : ""}
+                           </AvatarFallback>
+                         )}
+                       </Avatar>
+                       <div className="min-w-0">
+                         <p className="truncate text-sm font-bold text-[#2c1a4d]">{name}</p>
+                         <p className="truncate text-xs text-gray-500">{student.email}</p>
                        </div>
                      </div>
                    </div>

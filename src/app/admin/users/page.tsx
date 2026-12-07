@@ -36,17 +36,21 @@ import {
   Search,
   UserPlus,
   Mail,
+  Phone,
   Shield,
   Trash2,
   Edit,
-  Loader2
+  Loader2,
+  BookOpen
 } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useAuthStore } from "@/store/auth";
+import { useCourseStore } from "@/store/course";
 
 export default function UsersPage() {
-  const { users, isDataLoading, getAllUsers, updateUser, deleteUser, error } = useAuthStore();
+  const { users, isDataLoading, getAllUsers, updateUser, deleteUser, error, token } = useAuthStore();
+  const { courses, getAllCourses } = useCourseStore();
   const [searchTerm, setSearchTerm] = useState("");
 
   // Instructor Promotion States
@@ -61,9 +65,23 @@ export default function UsersPage() {
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
 
+  // Purchased courses dialog
+  const [selectedUserCourses, setSelectedUserCourses] = useState<any>(null);
+
   useEffect(() => {
     getAllUsers();
   }, [getAllUsers]);
+
+  useEffect(() => {
+    if (token) {
+      getAllCourses(token);
+    }
+  }, [token, getAllCourses]);
+
+  const getCourseName = (courseId: string) => {
+    const course = courses.find((c) => c.id === courseId);
+    return course?.name || `Unknown course (${courseId})`;
+  };
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -159,7 +177,9 @@ export default function UsersPage() {
             <TableRow>
               <TableHead className="font-bold text-[#2c1a4d]">User</TableHead>
               <TableHead className="font-bold text-[#2c1a4d]">Email</TableHead>
+              <TableHead className="font-bold text-[#2c1a4d]">Phone</TableHead>
               <TableHead className="font-bold text-[#2c1a4d]">Role</TableHead>
+              <TableHead className="font-bold text-[#2c1a4d]">Courses</TableHead>
               <TableHead className="font-bold text-[#2c1a4d]">Action</TableHead>
             </TableRow>
           </TableHeader>
@@ -169,6 +189,8 @@ export default function UsersPage() {
               const lastName = user.last_name || (user as any).user_metadata?.last_name || "";
               const role = user.role || (user as any).user_metadata?.role || "user";
               const avatarUrl = user.avatar_url || (user as any).user_metadata?.avatar_url || "";
+              const phone = (user as any).phone || (user as any).user_metadata?.phone || "";
+              const purchasedCourses: string[] = user.courses || [];
 
               return (
                 <TableRow key={user.id} className="hover:bg-gray-50/80 transition-colors border-b border-gray-50">
@@ -197,6 +219,16 @@ export default function UsersPage() {
                       {user.email}
                     </div>
                   </TableCell>
+                  <TableCell className="text-gray-600 font-bold text-[14px]">
+                    {phone ? (
+                      <div className="flex items-center gap-2" dir="ltr">
+                        <Phone className="w-3.5 h-3.5 text-[#8b3d6f]/60" />
+                        {phone}
+                      </div>
+                    ) : (
+                      <span className="text-gray-300">—</span>
+                    )}
+                  </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
                       <span className={`px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-widest ${
@@ -209,6 +241,20 @@ export default function UsersPage() {
                         {role}
                       </span>
                     </div>
+                  </TableCell>
+                  <TableCell>
+                    {purchasedCourses.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => setSelectedUserCourses(user)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#8b3d6f]/10 text-[#8b3d6f] hover:bg-[#8b3d6f]/20 transition-colors"
+                      >
+                        <BookOpen className="w-3.5 h-3.5" />
+                        {purchasedCourses.length}
+                      </button>
+                    ) : (
+                      <span className="text-gray-300 text-sm font-bold">0</span>
+                    )}
                   </TableCell>
                   <TableCell className="">
                     <DropdownMenu>
@@ -267,6 +313,30 @@ export default function UsersPage() {
           </div>
         )}
       </div>
+
+      {/* Purchased courses dialog */}
+      <Dialog open={!!selectedUserCourses} onOpenChange={(open) => !open && setSelectedUserCourses(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle className="text-[#2c1a4d] font-black text-xl">Purchased courses</DialogTitle>
+            <DialogDescription className="text-gray-500 font-medium">
+              Courses owned by {selectedUserCourses?.first_name || (selectedUserCourses as any)?.user_metadata?.first_name || ""}{" "}
+              {selectedUserCourses?.last_name || (selectedUserCourses as any)?.user_metadata?.last_name || ""}.
+            </DialogDescription>
+          </DialogHeader>
+          <ul className="space-y-2 py-2 max-h-[60vh] overflow-y-auto">
+            {(selectedUserCourses?.courses || []).map((courseId: string) => (
+              <li
+                key={courseId}
+                className="flex items-center gap-3 p-3 rounded-xl bg-gray-50 border border-gray-100 text-sm font-bold text-[#2c1a4d]"
+              >
+                <BookOpen className="w-4 h-4 text-[#8b3d6f] shrink-0" />
+                <span className="truncate">{getCourseName(courseId)}</span>
+              </li>
+            ))}
+          </ul>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={promoteDialogOpen} onOpenChange={setPromoteDialogOpen}>
         <DialogContent className="sm:max-w-md">

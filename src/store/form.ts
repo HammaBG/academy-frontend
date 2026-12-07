@@ -5,6 +5,34 @@ export interface INote {
   createdAt: string;
 }
 
+export type ContactStatus =
+  | 'pending'
+  | 'contacted'
+  | 'confirmed'
+  | 'callback'
+  | 'not-available'
+  | 'not-interested';
+
+export type DeliveryStatus =
+  | 'not-started'
+  | 'preparing'
+  | 'shipped'
+  | 'delivered'
+  | 'delivery-failed'
+  | 'returned'
+  | 'cancelled';
+
+export type ContactReason =
+  | 'price'
+  | 'chose-other-course'
+  | 'no-longer-needed'
+  | 'other'
+  | 'no-answer'
+  | 'wrong-number'
+  | 'unreachable';
+
+export type DeliveryFailureReason = 'wrong-address' | 'unreachable' | 'refused' | 'other';
+
 export interface IForm {
   id: string;
   fullName: string;
@@ -14,15 +42,10 @@ export interface IForm {
   courseName: string;
   coursePrice: number;
   courseId: string;
-  status:
-  | 'pending'
-  | 'contacted'
-  | 'completed'
-  | 'not-interested'
-  | 'not-available'
-  | 'callback'
-  | 'delivered'
-  | 'not-delivered';
+  contactStatus: ContactStatus;
+  contactReason?: ContactReason | null;
+  deliveryStatus: DeliveryStatus;
+  deliveryFailureReason?: DeliveryFailureReason | null;
   notes?: INote[];
   createdAt: string;
   updatedAt: string;
@@ -34,7 +57,7 @@ interface FormStore {
   isLoading: boolean;
   error: string | null;
   success: boolean;
-  submitForm: (data: Omit<IForm, 'id' | 'status' | 'createdAt' | 'updatedAt'>) => Promise<void>;
+  submitForm: (data: Omit<IForm, 'id' | 'contactStatus' | 'contactReason' | 'deliveryStatus' | 'deliveryFailureReason' | 'notes' | 'createdAt' | 'updatedAt'>) => Promise<void>;
   fetchForms: (token: string, status?: string, courseId?: string) => Promise<void>;
   fetchStats: (token: string) => Promise<void>;
   updateFormStatus: (id: string, updateData: Partial<IForm>, token: string) => Promise<void>;
