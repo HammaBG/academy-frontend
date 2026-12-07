@@ -48,7 +48,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <header className="h-16 w-full flex items-center justify-between px-6 bg-white border-b border-gray-200 shrink-0 sticky top-0 z-10 shadow-sm">
                <SidebarTrigger className="text-[#8b3d6f] scale-125" />
                <div className="flex items-center gap-4">
-                 <NotificationBell />
+                 <NotificationBell align="end" />
                </div>
             </header>
             

@@ -29,7 +29,9 @@ function getRelativeTime(dateString: string) {
   return date.toLocaleDateString("ar-TN");
 }
 
-export function NotificationBell() {
+export function NotificationBell({ align = "start" }: { align?: "start" | "end" } = {}) {
+  // "end" anchors the dropdown to the bell's right edge so it opens toward the page center.
+  const popoverAlign = align === "end" ? "sm:right-0 sm:left-auto" : "sm:left-0 sm:right-auto";
   const router = useRouter();
   const { user, token } = useAuthStore();
   const userId = user?.id || (user as any)?._id;
@@ -124,7 +126,7 @@ export function NotificationBell() {
       {/* Notification Dropdown Popover */}
       {isOpen && (
         <div
-          className="fixed left-3 right-3 top-[4.25rem] w-auto sm:absolute sm:left-0 sm:right-auto sm:top-full sm:mt-3 sm:w-[380px] bg-surface border border-border/40 rounded-3xl shadow-2xl overflow-hidden z-[100] animate-in fade-in zoom-in-95 duration-200 text-right"
+          className={`fixed left-3 right-3 top-[4.25rem] w-auto sm:absolute sm:top-full sm:mt-3 sm:w-[380px] ${popoverAlign} bg-surface border border-border/40 rounded-3xl shadow-2xl overflow-hidden z-[100] animate-in fade-in zoom-in-95 duration-200 text-right`}
           dir="rtl"
         >
           {/* Top Header */}

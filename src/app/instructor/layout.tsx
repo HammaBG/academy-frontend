@@ -49,7 +49,7 @@ export default function InstructorLayout({ children }: { children: React.ReactNo
             <header className="h-16 w-full flex items-center justify-between px-6 bg-white border-b border-gray-200 shrink-0 sticky top-0 z-10 shadow-sm">
                <SidebarTrigger className="text-[#0d7377] scale-125" />
                <div className="flex items-center gap-4">
-                 <NotificationBell />
+                 <NotificationBell align="end" />
                </div>
             </header>
             
