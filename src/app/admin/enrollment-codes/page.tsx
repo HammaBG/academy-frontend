@@ -31,7 +31,9 @@ import {
   AlertCircle,
   Loader2,
   CheckCircle,
-  HelpCircle
+  HelpCircle,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 export default function AdminEnrollmentCodesPage() {
@@ -56,6 +58,15 @@ export default function AdminEnrollmentCodesPage() {
   const [usageLimit, setUsageLimit] = useState(1);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Pagination: 10 codes per page
+  const PAGE_SIZE = 10;
+  const [page, setPage] = useState(1);
+  const totalPages = Math.max(1, Math.ceil(enrollmentCodes.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const pageEnd = Math.min(pageStart + PAGE_SIZE, enrollmentCodes.length);
+  const paginatedCodes = enrollmentCodes.slice(pageStart, pageStart + PAGE_SIZE);
 
   useEffect(() => {
     if (token) {
@@ -178,7 +189,7 @@ export default function AdminEnrollmentCodesPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {enrollmentCodes.map((code) => (
+                {paginatedCodes.map((code) => (
                   <TableRow key={code.id} className="hover:bg-background/30">
                     <TableCell className="font-mono font-black text-text-primary text-sm tracking-wider whitespace-nowrap">
                       {code.name}
@@ -237,6 +248,41 @@ export default function AdminEnrollmentCodesPage() {
                 ))}
               </TableBody>
             </Table>
+
+            {enrollmentCodes.length > PAGE_SIZE && (
+              <div className="flex flex-row-reverse items-center justify-between gap-4 border-t border-border px-4 py-3">
+                <span className="text-sm font-bold text-text-secondary">
+                  {pageStart + 1}–{pageEnd} of {enrollmentCodes.length}
+                </span>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setPage(currentPage - 1)}
+                    disabled={currentPage <= 1}
+                    aria-label="Previous page"
+                    className="h-9 w-9 border-border"
+                  >
+                    <ChevronRight className="h-4 w-4" />
+                  </Button>
+                  <span className="min-w-[90px] text-center text-sm font-bold text-text-primary">
+                    Page {currentPage} of {totalPages}
+                  </span>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="icon"
+                    onClick={() => setPage(currentPage + 1)}
+                    disabled={currentPage >= totalPages}
+                    aria-label="Next page"
+                    className="h-9 w-9 border-border"
+                  >
+                    <ChevronLeft className="h-4 w-4" />
+                  </Button>
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

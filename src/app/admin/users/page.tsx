@@ -41,7 +41,9 @@ import {
   Trash2,
   Edit,
   Loader2,
-  BookOpen
+  BookOpen,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
@@ -67,6 +69,10 @@ export default function UsersPage() {
 
   // Purchased courses dialog
   const [selectedUserCourses, setSelectedUserCourses] = useState<any>(null);
+
+  // Pagination: 10 users per page
+  const PAGE_SIZE = 10;
+  const [page, setPage] = useState(1);
 
   useEffect(() => {
     getAllUsers();
@@ -138,6 +144,12 @@ export default function UsersPage() {
     return fullName.toLowerCase().includes(searchTerm.toLowerCase()) || email.toLowerCase().includes(searchTerm.toLowerCase());
   });
 
+  const totalPages = Math.max(1, Math.ceil(filteredUsers.length / PAGE_SIZE));
+  const currentPage = Math.min(page, totalPages);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const paginatedUsers = filteredUsers.slice(pageStart, pageStart + PAGE_SIZE);
+  const pageEnd = Math.min(pageStart + PAGE_SIZE, filteredUsers.length);
+
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -166,7 +178,10 @@ export default function UsersPage() {
               placeholder="Search by name or email..."
               className="pl-10 bg-background border-border focus:bg-surface transition-all"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setPage(1);
+              }}
             />
           </div>
           {isDataLoading && <Loader2 className="w-5 h-5 text-[#8b3d6f] animate-spin" />}
@@ -184,7 +199,7 @@ export default function UsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {!isDataLoading && filteredUsers.map((user) => {
+            {!isDataLoading && paginatedUsers.map((user) => {
               const firstName = user.first_name || (user as any).user_metadata?.first_name || "";
               const lastName = user.last_name || (user as any).user_metadata?.last_name || "";
               const role = user.role || (user as any).user_metadata?.role || "user";
@@ -297,6 +312,41 @@ export default function UsersPage() {
             })}
           </TableBody>
         </Table>
+
+        {!isDataLoading && filteredUsers.length > 0 && (
+          <div className="flex items-center justify-between gap-4 border-t border-gray-100 px-4 py-3">
+            <span className="text-sm font-bold text-gray-500">
+              {pageStart + 1}–{pageEnd} of {filteredUsers.length}
+            </span>
+            <div className="flex items-center gap-2">
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setPage(currentPage - 1)}
+                disabled={currentPage <= 1}
+                aria-label="Previous page"
+                className="h-9 w-9 border-gray-200"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </Button>
+              <span className="min-w-[90px] text-center text-sm font-bold text-[#2c1a4d]">
+                Page {currentPage} / {totalPages}
+              </span>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={() => setPage(currentPage + 1)}
+                disabled={currentPage >= totalPages}
+                aria-label="Next page"
+                className="h-9 w-9 border-gray-200"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </Button>
+            </div>
+          </div>
+        )}
 
         {!isDataLoading && filteredUsers.length === 0 && (
           <div className="flex flex-col items-center justify-center py-20 text-center">
