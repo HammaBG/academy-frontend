@@ -11,22 +11,24 @@ interface Teacher {
 }
 
 const teachers = [
-  { id: 1, name: "نورشان الشقني", title: "أخصائية توليد و صحة انجابية", image: "/teachers/17AI.png", },
-  { id: 2, name: "أميمة الشايب (Budgeteuse)", title: "مستشارة في إدارة الأموال و تحقيق الأهداف المالية", image: "/teachers/12AI.png" },
-  { id: 3, name: "د. ليلى لطيف", title: "طبيبة نفسية", image: "/teachers/15AI.png", },
-  { id: 4, name: "سارة الجميعي", title: "مدربة مدرسية وأسرية", image: "/teachers/16AI.png", },
-  { id: 5, name: "ليليا كمون", title: "أخصائية في التثقيف النفسي", image: "/teachers/6AI.png" },
-  { id: 6, name: "مريم عون", title: "مختصة في الصحة النفسية", image: "/teachers/5AI.png" },
-  { id: 7, name: "أسماء الأمين", title: "مهندسة و باحثة في علم الشريعة و الدين", image: "/teachers/7AI.png" },
-  { id: 8, name: "أمينة الرڨيڨ", title: "استشارية أسرية و خبيرة في العلاقات", image: "/teachers/10AI.png" },
-  { id: 9, name: "نايلة بن صالح", title: "طبيبة نفسية", image: "/teachers/1AI.png" },
-  { id: 10, name: "مريم رڤية", title: "طبيبة نفسية", image: "/teachers/2AI.png" },
-  { id: 11, name: "ريماح حناشي", title: "مختصة في الصحة النفسية", image: "/teachers/3AI.png" },
-  { id: 12, name: "إنصاف شرف", title: "مختصة في الصحة النفسية", image: "/teachers/4AI.png" },
-  { id: 13, name: "انصاف بن عامر", title: "طبيبة نساء و توليد", image: "/teachers/8AI.png" },
-  { id: 14, name: "يسرى الجملي", title: "طبيبة نفسية و مختصة في علم الجنس و علاج الإدمان", image: "/teachers/13AI.png" },
-  { id: 15, name: "سنية مصمودي", title: "أستاذة فيزياء ورئيسة المنتدى التونسي لاضطرابات التعلم", image: "/teachers/11AI.png" },
-  { id: 16, name: "لطيفة الغزال", title: "مهندسة مدنية و أستاذة جامعية", image: "/teachers/14AI.png" },
+    { id: 1, name: "نورشان الشقني", title: "أخصائية توليد و صحة انجابية", image: "/teachers/17AI.png", },
+    { id: 2, name: "أميمة الشايب (Budgeteuse)", title: "مستشارة في إدارة الأموال و تحقيق الأهداف المالية", image: "/teachers/12AI.png" },
+    { id: 3, name: "د. ليلى لطيف", title: "طبيبة نفسية", image: "/teachers/15AI.png", },
+    { id: 4, name: "سارة الجميعي", title: "مدربة مدرسية وأسرية", image: "/teachers/16AI.png", },
+    { id: 5, name: "ليليا كمون", title: "أخصائية في التثقيف النفسي", image: "/teachers/6AI.png" },
+    { id: 6, name: "مريم عون", title: "مختصة في الصحة النفسية", image: "/teachers/5AI.png" },
+    { id: 7, name: "أسماء الأمين", title: "مهندسة و باحثة في علم الشريعة و الدين", image: "/teachers/7AI.png" },
+    { id: 8, name: "أمينة الرڨيڨ", title: "استشارية أسرية و خبيرة في العلاقات", image: "/teachers/10AI.png" },
+    { id: 9, name: "نايلة بن صالح", title: "طبيبة نفسية", image: "/teachers/1AI.png" },
+    { id: 10, name: "مريم رڤية", title: "طبيبة نفسية", image: "/teachers/2AI.png" },
+    { id: 11, name: "ريماح حناشي", title: "مختصة في الصحة النفسية", image: "/teachers/3AI.png" },
+    { id: 12, name: "إنصاف شرف", title: "مختصة في الصحة النفسية", image: "/teachers/4AI.png" },
+    { id: 13, name: "انصاف بن عامر", title: "طبيبة نساء و توليد", image: "/teachers/8AI.png" },
+    { id: 14, name: "يسرى الجملي", title: "طبيبة نفسية و مختصة في علم الجنس و علاج الإدمان", image: "/teachers/13AI.png" },
+    { id: 15, name: "سنية مصمودي", title: "أستاذة فيزياء ورئيسة المنتدى التونسي لاضطرابات التعلم", image: "/teachers/11AI.png" },
+    { id: 16, name: "لطيفة الغزال", title: "مهندسة مدنية و أستاذة جامعية", image: "/teachers/14AI.png" },
+    { id: 17, name: "فارح القروي", title: "أخصائية نفسية | علاج نفسي (TCCE) وصحة نفسية في العمل", image: "/teachers/18AI.png" }
+
 ];
 
 export default function InstructorsPage() {

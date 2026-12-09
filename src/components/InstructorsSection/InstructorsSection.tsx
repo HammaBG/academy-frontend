@@ -20,6 +20,7 @@ const teachers = [
   { id: 14, name: "يسرى الجملي", title: "طبيبة نفسية و مختصة في علم الجنس و علاج الإدمان", image: "/teachers/13AI.png" },
   { id: 15, name: "سنية مصمودي", title: "أستاذة فيزياء ورئيسة المنتدى التونسي لاضطرابات التعلم", image: "/teachers/11AI.png" },
   { id: 16, name: "لطيفة الغزال", title: "مهندسة مدنية و أستاذة جامعية", image: "/teachers/14AI.png" },
+  { id: 17, name: "فارح القروي", title: "أخصائية نفسية | علاج نفسي (TCCE) وصحة نفسية في العمل", image: "/teachers/18AI.png" }
 ];
 
 export function InstructorsSection() {
